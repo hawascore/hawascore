@@ -3316,7 +3316,9 @@ let NAVS=(()=>{try{const v=localStorage.getItem('hawa_navs');return['split','big
 {const _am=applyModel;applyModel=function(){const b=document.body;b.classList.remove('m-senja','m-sj','m-sjd','nav-dock','nav-pill','nav-bar','nav-split','nav-big');b.classList.add('nav-'+NAVS);if(MODEL==='senja'||MODEL==='senjag'){const dk=MODEL==='senjag';b.classList.remove('m-gelap','m-terang');b.classList.add(dk?'m-gelap':'m-terang','m-sj',dk?'m-sjd':'m-senja');try{document.documentElement.setAttribute('data-theme',dk?'dark':'light')}catch(e){}uNav();try{senjaLogo()}catch(e){}return}return _am.apply(this,arguments)}}
 const SJ_WAVE='<svg class="sjw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 9c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/><path d="M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/></svg>';
 function senjaLogo(){if(MODEL!=='senja'&&MODEL!=='senjag')return;const u=document.querySelector('#utop .ulogo');if(u&&!u.querySelector('.sjmark'))u.innerHTML=`<span class="sjmark">${SJ_WAVE}</span><b class="sjword">hawa<span>score</span></b>`}
-{const _ut=uTop2;uTop2=function(){const r=_ut.apply(this,arguments);try{senjaLogo()}catch(e){}return r}}
+/* 7.3.2: logo hawascore asli + tulisan hawascore */
+function hawaWord(){const u=document.querySelector('#utop .ulogo');if(!u||u.querySelector('.sjword'))return;u.insertAdjacentHTML('beforeend','<b class="sjword">hawa<span>score</span></b>')}
+{const _ut=uTop2;uTop2=function(){const r=_ut.apply(this,arguments);try{hawaWord()}catch(e){}return r}}
 function sjPick(){const pool=M.filter(m=>m&&m.h&&m.a);const fav=m=>favs.includes(m.h.nm)||favs.includes(m.a.nm)||(typeof MYT!=='undefined'&&MYT&&(sameT(m.h,MYT)||sameT(m.a,MYT)));const ord=m=>{const i=LG.findIndex(l=>l.id===m.lg);return i<0?99:i};
  const live=pool.filter(isLive).sort((a,b)=>(fav(b)-fav(a))||(ord(a)-ord(b)));if(live.length)return live[0];
  const up=pool.filter(m=>state(m)==='S'&&m.t>Date.now()&&m.t-Date.now()<20*36e5).sort((a,b)=>(fav(b)-fav(a))||(ord(a)-ord(b))||(a.t-b.t));return up[0]||null}
