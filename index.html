@@ -3277,18 +3277,13 @@ async function brOg(A){const todo=A.slice(0,30).filter(a=>!a.img&&!/news\.google
 /* tab baru = animasi masuk lagi */
 {const _r=render;render=function(){const k=tab+'|'+view+'|'+lgF+'|'+tView+'|'+(typeof SKF!=='undefined'?SKF:'')+'|'+BRL;const m=document.getElementById('main');if(m&&m.__rk!==k){m.__rk=k;m.classList.remove('noanim');m.__seen=0}return _r.apply(this,arguments)}}
 /* ================= 6.7: info update terbaru (sekali saja per versi) ================= */
-const WN_VER='7.1';
+const WN_VER='7.4';
 const WN=[
- ['<path d="M2 9c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/><path d="M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/>','Tampilan baru: Senja Tropis','hawascore tampil baru dengan warna koral dan toska, logo baru, dan laga unggulan di paling atas. Pilih Terang atau Hitam, serta gaya menu bawah, di halaman Mengikuti.','#e8553a'],
- ['<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>','Ngobrol bareng fans lain','Obrolan di setiap laga, komentar di berita, persentase pilihan pengguna, dan peringkat tebak skor global.','#17867e'],
- ['<path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="3"/><path d="M20.2 19.2L22 21"/>','Jadwal lebih lengkap','hawascore kini mengambil jadwal dari dua sumber sekaligus (ESPN dan API-Football), jadi laga tidak hilang lagi di tanggal mana pun.','#10b981'],
- ['<path d="M5 20l2-6M19 20l-2-6M8 14h8M12 4l2 4 4 .5-3 3 .8 4.5L12 14l-3.8 2 .8-4.5-3-3 4-.5z"/>','Tim terbaik pekan ini','Setiap pekan, 11 pemain dengan rating tertinggi di tiap liga tampil dalam formasi 4-3-3. Buka liga lalu tab "Tim terbaik".','#f59e0b'],
- ['<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/>','Karier & trofi pemain','Riwayat klub dari tahun ke tahun dan semua trofi juara langsung di profil pemain. Ada juga tombol nilai pasar di Transfermarkt.','#eab308'],
- ['<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/>','Peta tembakan baru','Setiap tembakan ditandai nomor punggung pemain. Ketuk untuk melihat siapa, menit, hasil dan peluangnya (xG).','#22c55e'],
- ['<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>','Komentar bahasa Indonesia','Komentar menit per menit kini dalam bahasa Indonesia. Statistik pemain per laga dan statistik musim tim juga makin lengkap.','#3b82f6'],
- ['<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8 14h3v3H8z" fill="currentColor"/>','Kalender, pengingat & rekap pagi','Jadwal tim favorit dalam kalender, bisa masuk ke kalender HP. Pengingat sebelum kick-off dan rekap hasil setiap pagi.','#a855f7'],
- ['<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>','Transfer, rumor & pemain favorit','Tab Transfer di setiap liga berisi rumor dan transfer resmi. Ikuti pemain favorit untuk notifikasi gol dan assist-nya.','#ef4444'],
- ['<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>','Lebih mulus & rapi','Scroll lebih halus tanpa patah-patah, berita hanya sepak bola senior, gambar MATCHDAY baru, dan logo laga persahabatan.','#ff6b00']];
+ ['<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/>','Game harian baru','4 teka-teki baru setiap hari di tab Tebak: Pemain Misterius, Tebak Rating, Jenjang Karier dan Starting XI laga legendaris. Jaga hari beruntunmu!','#e8553a'],
+ ['<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c1-3 3-4 5-4s4 1 5 4M11 20c1-3 3-4 5-4s4 1 5 4"/>','Wajah pemain lebih lengkap','Foto pemain Premier League, LaLiga, Serie A, Bundesliga dan Ligue 1 langsung tersimpan di HP, jadi muncul tanpa menunggu.','#17867e'],
+ ['<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 12h16"/><circle cx="12" cy="12" r="3"/><circle cx="9" cy="7" r="1.5" fill="currentColor"/><circle cx="15" cy="16" r="1.5" fill="currentColor"/>','Posisi rata-rata & heatmap','Di tab Susunan, lihat posisi rata-rata pemain tiap tim. Ketuk nomor pemain untuk melihat heatmap-nya.','#f59e0b'],
+ ['<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M15 15l-3 3-2-2"/>','Laga lama tetap ada','Hasil laga sampai 35 hari ke belakang tersimpan di HP. Mundur ke tanggal mana pun, laganya langsung muncul.','#10b981'],
+ ['<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>','Lebih halus & rapi','Pindah halaman lebih lembut, skor bergerak saat ada gol, kerangka saat memuat, warna Senja Tropis di semua halaman, dan pilihan menu bawah Pulau Terpisah atau Ikon Besar.','#a855f7']];
 let WNI=0;
 function wnDraw(){const o=document.getElementById('wn');if(!o)return;const last=WNI===WN.length-1;
  o.querySelector('.wntr').style.transform=`translateX(${-WNI*100}%)`;o.querySelectorAll('.wnd i').forEach((d,i)=>d.classList.toggle('on',i===WNI));o.querySelectorAll('.wns').forEach((d,i)=>d.classList.toggle('act',i===WNI));
