@@ -8,8 +8,8 @@
 window.hawaKH=function(){try{if(window.HAWA_AF_KEY||window.HAWA_FD_KEY)return'#hk='+encodeURIComponent(btoa(JSON.stringify({fd:window.HAWA_FD_KEY||'',af:window.HAWA_AF_KEY||''})))}catch(e){}return''};
 /* versi dari website (update otomatis): ambil key yang dititipkan aplikasi, simpan di HP ini saja */
 (function(){try{if(location.protocol==='file:'||!window.HawaNet)return;if(location.hash.indexOf('#hk=')===0){localStorage.setItem('hawa_k',decodeURIComponent(location.hash.slice(4)));history.replaceState(null,'',location.pathname+location.search)}if(!window.HAWA_AF_KEY||!window.HAWA_FD_KEY){var k=JSON.parse(atob(localStorage.getItem('hawa_k')||'')||'{}');if(!window.HAWA_FD_KEY&&k.fd)window.HAWA_FD_KEY=k.fd;if(!window.HAWA_AF_KEY&&k.af)window.HAWA_AF_KEY=k.af}}catch(e){}})();
-(function(){try{var m=/[?&]av=([\d.]+)/.exec(location.search);var mine='7.5.1';if(m&&window.HawaNet){var c=function(a,b){a=a.split('.').map(Number);b=b.split('.').map(Number);for(var i=0;i<4;i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x-y}return 0};if(c(mine,m[1])<0)location.replace('file:///android_asset/index.html?offline=1')}}catch(e){}})();
-(function(){try{if(location.protocol!=='file:'||!window.HawaNet)return;var u=localStorage.getItem('hawa_upd_url');if(u===null)u='https://hawascore.github.io/hawascore';if(!u||/[?&]offline=1/.test(location.search))return;var t=window.HawaNet.get(u.replace(/\/?$/,'/')+'index.html?cek='+Date.now());if(t&&t.indexOf('ERR:')!==0&&/hawascore/i.test(t))location.replace(u.replace(/\/?$/,'/')+'?app=1&av=7.5.1&v='+Date.now()+window.hawaKH())}catch(e){}})();
+(function(){try{var m=/[?&]av=([\d.]+)/.exec(location.search);var mine='7.5.2';if(m&&window.HawaNet){var c=function(a,b){a=a.split('.').map(Number);b=b.split('.').map(Number);for(var i=0;i<4;i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x-y}return 0};if(c(mine,m[1])<0)location.replace('file:///android_asset/index.html?offline=1')}}catch(e){}})();
+(function(){try{if(location.protocol!=='file:'||!window.HawaNet)return;var u=localStorage.getItem('hawa_upd_url');if(u===null)u='https://hawascore.github.io/hawascore';if(!u||/[?&]offline=1/.test(location.search))return;var t=window.HawaNet.get(u.replace(/\/?$/,'/')+'index.html?cek='+Date.now());if(t&&t.indexOf('ERR:')!==0&&/hawascore/i.test(t))location.replace(u.replace(/\/?$/,'/')+'?app=1&av=7.5.2&v='+Date.now()+window.hawaKH())}catch(e){}})();
 </script>
 <title>hawascore</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
@@ -918,6 +918,10 @@ body.m-sj.m-terang .tbh{background:linear-gradient(150deg,#ffe3d6 0%,#fff 60%)!i
 .trmid b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 1px 4px #000}
 .trmid em{font-style:normal;font-weight:800;font-size:20px;background:#000a;padding:4px 10px;border-radius:12px;margin-bottom:16px;backdrop-filter:blur(6px);white-space:nowrap}
 @media (min-width:700px){.trc{width:300px}}
+.trph i{overflow:hidden}
+.trbl{position:absolute;inset:-20%;background-size:70%;background-repeat:no-repeat;background-position:center 40%;filter:blur(14px) saturate(1.4);opacity:.75;transform:scale(1.2)}
+.trph u{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:0;transition:opacity .6s ease}
+.trph u.on{opacity:1}
 </style>
 </head>
 <body>
@@ -3650,8 +3654,8 @@ function trendList(){const now=Date.now();const pool=M.filter(m=>m&&m.h&&m.a&&m.
  const seen=new Set();return pool.map(m=>({m,s:trScore(m)})).sort((a,b)=>b.s-a.s).filter(x=>{const k=x.m.h.nm+'|'+x.m.a.nm;if(seen.has(k))return false;seen.add(k);return true}).slice(0,8).map(x=>x.m)}
 const TRPH={};
 function trCard(m){const L=lgById(m.lg)||{nm:'',c:['#444','#222']};const s=state(m);const lv=isLive(m);const dt=new Date(m.t);const day=ymd(m.t)===ymd(Date.now())?'Hari ini':dt.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
- const ph=k=>TRPH[k]?`style="background-image:url('${esc(TRPH[k])}')"`:'';const kh=(L.id||'')+'|'+(m.h.id||m.h.nm),ka=(L.id||'')+'|'+(m.a.id||m.a.nm);
- return `<button class="trc" data-mid="${esc(m.id)}"><div class="trph"><i class="h ${TRPH[kh]?'on':''}" data-trk="${esc(kh)}" ${ph(kh)}></i><i class="a ${TRPH[ka]?'on':''}" data-trk="${esc(ka)}" ${ph(ka)}></i><span class="trsh"></span></div>
+ const ph=k=>TRPH[k]?`style="background-image:url('${esc(TRPH[k])}')"`:'';const cu=t=>{try{const S=crestSrcs(t);return S.list[0]||''}catch(e){return crestOf(t.nm)||t.logo||''}};const bl=t=>{const u=cu(t);return u?`<b class="trbl" style="background-image:url('${esc(u)}')"></b>`:''};const kh=(L.id||'')+'|'+(m.h.id||m.h.nm),ka=(L.id||'')+'|'+(m.a.id||m.a.nm);
+ return `<button class="trc" data-mid="${esc(m.id)}"><div class="trph"><i class="h">${bl(m.h)}<u class="${TRPH[kh]?'on':''}" data-trk="${esc(kh)}" ${ph(kh)}></u></i><i class="a">${bl(m.a)}<u class="${TRPH[ka]?'on':''}" data-trk="${esc(ka)}" ${ph(ka)}></u></i><span class="trsh"></span></div>
  <div class="trtop"><span>${fl(L)}<em>${esc(L.nm||'')}</em></span>${lv?`<b class="trlv">LIVE ${esc(stTxt(m)[0])}</b>`:`<small>${s==='F'?'FT · ':''}${esc(day)}</small>`}</div>
  <div class="trmid"><span>${crest(m.h,'big')}<b>${esc(m.h.nm)}</b></span><em>${s==='S'?esc(hm(m.t)):`${m.sh} - ${m.sa}`}</em><span>${crest(m.a,'big')}<b>${esc(m.a.nm)}</b></span></div></button>`}
 const TRPHS=lsJ('hawa_trph',{});Object.keys(TRPHS).forEach(k=>{if(TRPHS[k]&&Date.now()-TRPHS[k].t<3*864e5)TRPH[k]=TRPHS[k].u;else delete TRPHS[k]});
@@ -3660,11 +3664,13 @@ async function trTeamPhoto(t,L){let u=null;try{u=await tmo(teamMoment(t,L),9000)
  if(!u){try{const j=await tmo(getJ(TSD+'searchteams.php?t='+encodeURIComponent(t.full||t.nm)),8000);const T=A_(j&&j.teams).find(x=>x&&/soccer/i.test(x.strSport||'Soccer'));if(T){const C=['strFanart1','strFanart2','strFanart3','strFanart4','strStadiumThumb'].map(k=>T[k]).filter(x=>/^https?:/.test(x||''));if(C.length)u=C[gmSeed(ymd(Date.now())+t.nm)%C.length].replace(/^http:/,'https:')}}catch(e){}}
  return u}
 async function trPhotos(list){const jobs=[];list.forEach(m=>{const L=lgById(m.lg);if(!L||!L.es)return;[m.h,m.a].forEach(t=>{const k=L.id+'|'+(t.id||t.nm);if(TRPH[k]===undefined||(TRPH[k]===null&&!TRPH['_try'+k])){TRPH[k]=null;TRPH['_try'+k]=1;jobs.push([k,t,L])}})});
- let i=0;const apply=(k,u)=>{document.querySelectorAll(`.trc i[data-trk="${CSS.escape(k)}"]`).forEach(el=>{el.style.backgroundImage=`url('${u}')`;el.classList.add('on')})};
+ let i=0;const apply=(k,u)=>{document.querySelectorAll(`.trc u[data-trk="${CSS.escape(k)}"]`).forEach(el=>{el.style.backgroundImage=`url('${u}')`;el.classList.add('on')})};
  const work=async()=>{while(i<jobs.length){const[k,t,L]=jobs[i++];const u=await trTeamPhoto(t,L);if(u){TRPH[k]=u;TRPHS[k]={u,t:Date.now()};lsS('hawa_trph',TRPHS);const im=new Image();im.onload=()=>apply(k,u);im.src=u}}};
  await Promise.all([work(),work(),work(),work()])}
 function trendSig(L){return L.map(m=>m.id+':'+m.sh+'-'+m.sa+':'+state(m)+':'+(m.clk||'')).join(',')}
 function trendHTML(){const L=trendList();if(L.length<2)return'';return `<section class="trend" data-sig="${esc(trendSig(L))}"><div class="trhd2"><b>Trending pekan ini</b><small>${L.length} laga</small></div><div class="trsc2">${L.map(trCard).join('')}</div></section>`}
+let TRPF=0;function trPrefetch(){if(SAVE||Date.now()-TRPF<60000)return;TRPF=Date.now();try{const L=trendList();if(L.length)trPhotos(L)}catch(e){}}
+setTimeout(trPrefetch,2500);{const _ll2=loadLive;loadLive=async function(){const r=await _ll2.apply(this,arguments);setTimeout(trPrefetch,300);return r}}
 {const _r3=render;render=function(){const r=_r3.apply(this,arguments);try{if(tab==='skor'&&!q&&(view===ymd(Date.now())||view==='live')&&SKF!=='done'){const mn=document.querySelector('main');if(mn){const old=mn.querySelector('.trend');if(old&&old.dataset.sig===trendSig(trendList())&&mn.contains(old))return r;const sc=old&&old.querySelector('.trsc2')?old.querySelector('.trsc2').scrollLeft:0;const h=trendHTML();
  if(old)old.remove();if(h){const anchor=mn.querySelector('#mypin')||mn.querySelector('#sjhero');if(anchor)anchor.insertAdjacentHTML('afterend',h);else mn.insertAdjacentHTML('afterbegin',h);const ns=mn.querySelector('.trend .trsc2');if(ns&&sc)ns.scrollLeft=sc;if(!SAVE)setTimeout(()=>trPhotos(trendList()),400)}}}}catch(e){}return r}}
 
