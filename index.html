@@ -8,7 +8,8 @@
 window.hawaKH=function(){try{if(window.HAWA_AF_KEY||window.HAWA_FD_KEY)return'#hk='+encodeURIComponent(btoa(JSON.stringify({fd:window.HAWA_FD_KEY||'',af:window.HAWA_AF_KEY||''})))}catch(e){}return''};
 /* versi dari website (update otomatis): ambil key yang dititipkan aplikasi, simpan di HP ini saja */
 (function(){try{if(location.protocol==='file:'||!window.HawaNet)return;if(location.hash.indexOf('#hk=')===0){localStorage.setItem('hawa_k',decodeURIComponent(location.hash.slice(4)));history.replaceState(null,'',location.pathname+location.search)}if(!window.HAWA_AF_KEY||!window.HAWA_FD_KEY){var k=JSON.parse(atob(localStorage.getItem('hawa_k')||'')||'{}');if(!window.HAWA_FD_KEY&&k.fd)window.HAWA_FD_KEY=k.fd;if(!window.HAWA_AF_KEY&&k.af)window.HAWA_AF_KEY=k.af}}catch(e){}})();
-(function(){try{if(location.protocol!=='file:'||!window.HawaNet)return;var u=localStorage.getItem('hawa_upd_url');if(u===null)u='https://hawascore.github.io/hawascore';if(!u||/[?&]offline=1/.test(location.search))return;var t=window.HawaNet.get(u.replace(/\/?$/,'/')+'index.html?cek='+Date.now());if(t&&t.indexOf('ERR:')!==0&&/hawascore/i.test(t))location.replace(u.replace(/\/?$/,'/')+'?app=1'+window.hawaKH())}catch(e){}})();
+(function(){try{var m=/[?&]av=([\d.]+)/.exec(location.search);var mine='7.4.3';if(m&&window.HawaNet){var c=function(a,b){a=a.split('.').map(Number);b=b.split('.').map(Number);for(var i=0;i<4;i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x-y}return 0};if(c(mine,m[1])<0)location.replace('file:///android_asset/index.html?offline=1')}}catch(e){}})();
+(function(){try{if(location.protocol!=='file:'||!window.HawaNet)return;var u=localStorage.getItem('hawa_upd_url');if(u===null)u='https://hawascore.github.io/hawascore';if(!u||/[?&]offline=1/.test(location.search))return;var t=window.HawaNet.get(u.replace(/\/?$/,'/')+'index.html?cek='+Date.now());if(t&&t.indexOf('ERR:')!==0&&/hawascore/i.test(t))location.replace(u.replace(/\/?$/,'/')+'?app=1&av=7.4.3&v='+Date.now()+window.hawaKH())}catch(e){}})();
 </script>
 <title>hawascore</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
@@ -3278,7 +3279,7 @@ async function brOg(A){const todo=A.slice(0,30).filter(a=>!a.img&&!/news\.google
 /* tab baru = animasi masuk lagi */
 {const _r=render;render=function(){const k=tab+'|'+view+'|'+lgF+'|'+tView+'|'+(typeof SKF!=='undefined'?SKF:'')+'|'+BRL;const m=document.getElementById('main');if(m&&m.__rk!==k){m.__rk=k;m.classList.remove('noanim');m.__seen=0}return _r.apply(this,arguments)}}
 /* ================= 6.7: info update terbaru (sekali saja per versi) ================= */
-const WN_VER='7.4.2';
+const WN_VER='7.4.3';
 const WN=[
  ['<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/>','Game harian baru','4 teka-teki baru setiap hari di menu Game (ikon stik di menu bawah): Pemain Misterius, Tebak Rating, Jenjang Karier dan Starting XI laga legendaris. Jaga hari beruntunmu!','#e8553a'],
  ['<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c1-3 3-4 5-4s4 1 5 4M11 20c1-3 3-4 5-4s4 1 5 4"/>','Wajah pemain lebih lengkap','Foto pemain Premier League, LaLiga, Serie A, Bundesliga dan Ligue 1 langsung tersimpan di HP, jadi muncul tanpa menunggu.','#17867e'],
