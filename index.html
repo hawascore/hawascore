@@ -8,8 +8,8 @@
 window.hawaKH=function(){try{if(window.HAWA_AF_KEY||window.HAWA_FD_KEY)return'#hk='+encodeURIComponent(btoa(JSON.stringify({fd:window.HAWA_FD_KEY||'',af:window.HAWA_AF_KEY||''})))}catch(e){}return''};
 /* versi dari website (update otomatis): ambil key yang dititipkan aplikasi, simpan di HP ini saja */
 (function(){try{if(location.protocol==='file:'||!window.HawaNet)return;if(location.hash.indexOf('#hk=')===0){localStorage.setItem('hawa_k',decodeURIComponent(location.hash.slice(4)));history.replaceState(null,'',location.pathname+location.search)}if(!window.HAWA_AF_KEY||!window.HAWA_FD_KEY){var k=JSON.parse(atob(localStorage.getItem('hawa_k')||'')||'{}');if(!window.HAWA_FD_KEY&&k.fd)window.HAWA_FD_KEY=k.fd;if(!window.HAWA_AF_KEY&&k.af)window.HAWA_AF_KEY=k.af}}catch(e){}})();
-(function(){try{var m=/[?&]av=([\d.]+)/.exec(location.search);var mine='7.4.3';if(m&&window.HawaNet){var c=function(a,b){a=a.split('.').map(Number);b=b.split('.').map(Number);for(var i=0;i<4;i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x-y}return 0};if(c(mine,m[1])<0)location.replace('file:///android_asset/index.html?offline=1')}}catch(e){}})();
-(function(){try{if(location.protocol!=='file:'||!window.HawaNet)return;var u=localStorage.getItem('hawa_upd_url');if(u===null)u='https://hawascore.github.io/hawascore';if(!u||/[?&]offline=1/.test(location.search))return;var t=window.HawaNet.get(u.replace(/\/?$/,'/')+'index.html?cek='+Date.now());if(t&&t.indexOf('ERR:')!==0&&/hawascore/i.test(t))location.replace(u.replace(/\/?$/,'/')+'?app=1&av=7.4.3&v='+Date.now()+window.hawaKH())}catch(e){}})();
+(function(){try{var m=/[?&]av=([\d.]+)/.exec(location.search);var mine='7.5';if(m&&window.HawaNet){var c=function(a,b){a=a.split('.').map(Number);b=b.split('.').map(Number);for(var i=0;i<4;i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x-y}return 0};if(c(mine,m[1])<0)location.replace('file:///android_asset/index.html?offline=1')}}catch(e){}})();
+(function(){try{if(location.protocol!=='file:'||!window.HawaNet)return;var u=localStorage.getItem('hawa_upd_url');if(u===null)u='https://hawascore.github.io/hawascore';if(!u||/[?&]offline=1/.test(location.search))return;var t=window.HawaNet.get(u.replace(/\/?$/,'/')+'index.html?cek='+Date.now());if(t&&t.indexOf('ERR:')!==0&&/hawascore/i.test(t))location.replace(u.replace(/\/?$/,'/')+'?app=1&av=7.5&v='+Date.now()+window.hawaKH())}catch(e){}})();
 </script>
 <title>hawascore</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
@@ -863,6 +863,61 @@ body.m-sj.m-terang .pfh{background:linear-gradient(165deg,#ffe3d6 0%,#fff 70%)}
 body.m-sj.m-gelap .tbh{background:linear-gradient(150deg,#4a1d12 0%,#211512 45%,#1a100d 75%)!important;border-color:#ffffff14!important;color:#fff}
 body.m-sj.m-terang .tbh{background:linear-gradient(150deg,#ffe3d6 0%,#fff 60%)!important}
 .wnbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--pn);border:1px solid var(--ln);color:var(--ink);text-align:left}.wnbtn svg{width:22px;height:22px;color:var(--sjon,#e8553a)}.wnbtn span{flex:1;display:flex;flex-direction:column}.wnbtn small{color:var(--dim);font-size:12px}.wnbtn i{font-style:normal;color:var(--dim);font-size:20px}
+/* 7.5 */
+.mpcard{position:relative;overflow:hidden;border-radius:22px;padding:16px;display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#1a8f84,#0f5e57);color:#fff;margin-bottom:10px;box-shadow:0 10px 26px -12px #0f5e57aa}
+.mpcard.won{background:linear-gradient(135deg,#1a8f84,#0c4f49)}.mpcard.lost{background:linear-gradient(135deg,#c43f24,#7a2414)}
+.mpbg{position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,#ffffff26 0,transparent 45%),repeating-linear-gradient(115deg,#ffffff08 0 14px,transparent 14px 28px);pointer-events:none}
+.mpcl{position:relative;flex:none}.mpsilw{width:96px;height:96px;border-radius:26px;background:#ffffff1f;display:grid;place-items:center;color:#fff;border:2px dashed #ffffff55}.mpsil{width:84px;height:84px}
+.mpcl .pa{width:96px!important;height:96px!important;border:3px solid #fff}
+.mpcr{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.mpcr>small{opacity:.8;font-size:11.5px;letter-spacing:.3px}.mpcr>b{font-size:22px;font-family:'Bricolage Grotesque','InterV',sans-serif;line-height:1.1}
+.mplgs{display:flex;gap:6px;margin-top:4px}.mplgs span{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center;padding:4px;box-sizing:border-box}.mplgs .lgo,.mplgs .fl{width:24px!important;height:24px!important;margin:0}.mplgs img{width:24px;height:24px;object-fit:contain}
+.mphint{opacity:.8;font-size:11.5px}
+.mpans{display:flex;align-items:center;gap:6px;font-size:13px}.mpans em{font-style:normal}.mpans .cr{width:22px!important;height:22px!important;margin:0}
+.mpcard .gwin,.mpcard .glose{color:#fff;background:#0003;padding:4px 10px;border-radius:999px;align-self:flex-start;font-size:12.5px}
+.mpdots{display:flex;align-items:center;gap:5px;margin:4px 2px 8px}.mpdots i{width:22px;height:6px;border-radius:3px;background:var(--ln)}.mpdots i.u{background:var(--sjon,#e8553a)}.mpdots i.w{background:#1a8f84}.mpdots span{margin-left:auto;font-size:12.5px;color:var(--dim)}
+.mplegend .ar2{background:transparent!important;color:var(--dim)!important;border:1px dashed var(--ln)}
+.mpempty{background:var(--pn);border:1px dashed var(--ln);border-radius:16px;padding:14px;color:var(--dim);font-size:13px;text-align:center;margin-top:10px}
+.mpg{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:10px;margin-top:10px;animation:pgin .3s}.mpg.win{border-color:#1a8f84;box-shadow:0 0 0 2px #1a8f8444}
+.mpgh{display:flex;align-items:center;gap:9px;margin-bottom:9px}.mpgh>span:not(.pa){flex:1;display:flex;flex-direction:column;min-width:0}.mpgh b{font-size:14px}.mpgh small{color:var(--dim);font-size:11.5px}.mpgh em{font-style:normal;color:var(--dim);font-size:12px;font-weight:700}
+.mpgt{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.mpt{aspect-ratio:1/1.12;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--bg);border:1px solid var(--ln);position:relative;overflow:hidden}
+.mpt.ok{background:#1a8f84;border-color:#1a8f84;color:#fff}.mpt.near{background:#e9b949;border-color:#e9b949;color:#2a1410}
+.mpt small{font-size:9px;opacity:.85;letter-spacing:.2px}
+.mptv{height:28px;display:flex;align-items:center;justify-content:center;gap:1px}.mptv b{font-size:15px;font-weight:800}
+.mptv .cr,.mptv .lgo,.mptv .fl{width:26px!important;height:26px!important;margin:0}.mptv .lgo img{width:26px;height:26px}
+.mpt.ok .lgo,.mpt.near .lgo,.mpt.ok .cr,.mpt.near .cr{background:#fff;border-radius:8px;padding:2px;box-sizing:border-box}
+.mpfl{width:30px;height:21px;object-fit:cover;border-radius:4px;box-shadow:0 1px 3px #0004}.mpfl.sm{width:20px;height:14px}
+.mpar{font-style:normal;font-size:9px;margin-left:1px}
+#gmsug small{display:flex;align-items:center;gap:4px}#gmsug small .cr{width:14px!important;height:14px!important;margin:0}
+.gmtrr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:8px}.gmtrr span{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.gmtrr .cr{width:36px!important;height:36px!important;margin:0}.gmtrr b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.gmtrr em{font-style:normal;font-weight:800;font-size:18px;background:var(--bg);padding:4px 10px;border-radius:10px}
+.gmtrm small{display:flex;align-items:center;justify-content:center;gap:5px}.gmtrm small .lgo,.gmtrm small .fl{width:16px!important;height:16px!important;margin:0}
+.trhd small{display:flex;align-items:center;gap:4px}.trhd small .cr{width:15px!important;height:15px!important;margin:0}
+.sxm b{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.sxt{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.sxt .cr{width:34px!important;height:34px!important;margin:0}.sxt i{font-style:normal;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.sxs{font-style:normal;font-weight:800;background:var(--bg);padding:3px 9px;border-radius:9px;font-size:14px;white-space:nowrap}
+.sxhd b{display:flex;align-items:center;gap:6px}.sxhd .cr{width:24px!important;height:24px!important;margin:0}
+.jkl .cr{width:28px!important;height:28px!important;margin:0}
+/* trending */
+.trend{margin:4px 0 14px}
+.trhd2{display:flex;align-items:baseline;justify-content:space-between;margin:2px 4px 8px}.trhd2 b{font-size:17px;font-family:'Bricolage Grotesque','InterV',sans-serif}.trhd2 small{color:var(--dim);font-size:12px}
+.trsc2{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.trsc2::-webkit-scrollbar{display:none}
+.trc{position:relative;flex:none;width:78%;max-width:320px;height:178px;border-radius:22px;overflow:hidden;scroll-snap-align:start;color:#fff;text-align:left;padding:0;background:#211512;box-shadow:0 8px 20px -10px #0008}
+.trph{position:absolute;inset:0}
+.trph i{position:absolute;top:0;bottom:0;width:58%;background-size:cover;background-position:center 30%;transition:opacity .5s,filter .5s}
+.trph i.h{left:0;clip-path:polygon(0 0,100% 0,72% 100%,0 100%);background-color:#c43f24;background-image:linear-gradient(135deg,#e8553a,#7a2414)}
+.trph i.a{right:0;clip-path:polygon(28% 0,100% 0,100% 100%,0 100%);background-color:#0f5e57;background-image:linear-gradient(135deg,#1a8f84,#0c4f49)}
+.trph i.on{filter:saturate(1.05)}
+.trsh{position:absolute;inset:0;background:linear-gradient(180deg,#0009 0%,#0000 40%,#0000 50%,#000c 100%)}
+.trtop{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px}
+.trtop span{display:flex;align-items:center;gap:6px;background:#0006;padding:3px 9px 3px 3px;border-radius:999px;backdrop-filter:blur(6px)}.trtop em{font-style:normal;font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trtop .lgo,.trtop .fl{width:20px!important;height:20px!important;margin:0;background:#fff;border-radius:50%;padding:2px;box-sizing:border-box}
+.trtop small{background:#0006;padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.trlv{background:#e8553a;padding:3px 9px;border-radius:999px;font-size:11px;animation:lvpulse 1.6s infinite}
+@keyframes lvpulse{50%{box-shadow:0 0 0 5px #e8553a33}}
+.trmid{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:6px}
+.trmid span{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.trmid .cr{width:42px!important;height:42px!important;margin:0;filter:drop-shadow(0 3px 6px #0008)}.trmid .cr img,.gmtrr .cr img,.sxt .cr img,.mptv .cr img,.jkl .cr img{width:100%!important;height:100%!important;object-fit:contain}
+.trmid b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-shadow:0 1px 4px #000}
+.trmid em{font-style:normal;font-weight:800;font-size:20px;background:#000a;padding:4px 10px;border-radius:12px;margin-bottom:16px;backdrop-filter:blur(6px);white-space:nowrap}
+@media (min-width:700px){.trc{width:300px}}
 </style>
 </head>
 <body>
@@ -3279,8 +3334,9 @@ async function brOg(A){const todo=A.slice(0,30).filter(a=>!a.img&&!/news\.google
 /* tab baru = animasi masuk lagi */
 {const _r=render;render=function(){const k=tab+'|'+view+'|'+lgF+'|'+tView+'|'+(typeof SKF!=='undefined'?SKF:'')+'|'+BRL;const m=document.getElementById('main');if(m&&m.__rk!==k){m.__rk=k;m.classList.remove('noanim');m.__seen=0}return _r.apply(this,arguments)}}
 /* ================= 6.7: info update terbaru (sekali saja per versi) ================= */
-const WN_VER='7.4.3';
+const WN_VER='7.5';
 const WN=[
+ ['<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M12 5l-3 14"/><path d="M5 15l2-3 2 2M15 13l2-2 2 3"/>','Trending pekan ini','Di halaman Semua ada deretan laga paling ramai pekan ini, lengkap dengan gabungan foto momen terbaik kedua tim musim ini.','#e8553a'],
  ['<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/>','Game harian baru','4 teka-teki baru setiap hari di menu Game (ikon stik di menu bawah): Pemain Misterius, Tebak Rating, Jenjang Karier dan Starting XI laga legendaris. Jaga hari beruntunmu!','#e8553a'],
  ['<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 20c1-3 3-4 5-4s4 1 5 4M11 20c1-3 3-4 5-4s4 1 5 4"/>','Wajah pemain lebih lengkap','Foto pemain Premier League, LaLiga, Serie A, Bundesliga dan Ligue 1 langsung tersimpan di HP, jadi muncul tanpa menunggu.','#17867e'],
  ['<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 12h16"/><circle cx="12" cy="12" r="3"/><circle cx="9" cy="7" r="1.5" fill="currentColor"/><circle cx="15" cy="16" r="1.5" fill="currentColor"/>','Posisi rata-rata & heatmap','Di tab Susunan, lihat posisi rata-rata pemain tiap tim. Ketuk nomor pemain untuk melihat heatmap-nya.','#f59e0b'],
@@ -3545,6 +3601,64 @@ function hmPaint(m,sum,L){const cv=$('hmcv');if(!cv||!L)return;const T=L[HMT];if
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const a=t.closest('[data-hmt],[data-hmp]');if(!a||!a.closest('.hmsec'))return;e.stopPropagation();if(a.dataset.hmt!=null){HMT=+a.dataset.hmt;HMP=''}else HMP=a.dataset.hmp===HMP?'':a.dataset.hmp;
  const m=M.find(x=>x.id===openId);if(!m)return;const sec=document.querySelector('.hmsec');const L=getLineup0(m,lastSum);const nh=hmHTML(m,lastSum,L);if(sec&&nh){const d=document.createElement('div');d.innerHTML=nh;sec.replaceWith(d.firstElementChild);hmPaint(m,lastSum,L)}},true);
 {const _om4=openMatch;openMatch=function(id){if(id!==openId){HMT=0;HMP=''}return _om4.apply(this,arguments)}}
+
+/* ================= 7.5: logo di game + Pemain Misterius baru + Trending pekan ini ================= */
+const EN2ISO={england:'gb-eng',scotland:'gb-sct',wales:'gb-wls','northern ireland':'gb-nir',ireland:'ie','republic of ireland':'ie',spain:'es',france:'fr',germany:'de',italy:'it',portugal:'pt',netherlands:'nl',holland:'nl',belgium:'be',brazil:'br',argentina:'ar',uruguay:'uy',colombia:'co',chile:'cl',paraguay:'py',ecuador:'ec',peru:'pe',venezuela:'ve',mexico:'mx','united states':'us',usa:'us',canada:'ca',jamaica:'jm',norway:'no',sweden:'se',denmark:'dk',finland:'fi',iceland:'is',poland:'pl',czechia:'cz','czech republic':'cz',slovakia:'sk',slovenia:'si',croatia:'hr',serbia:'rs',bosnia:'ba','bosnia and herzegovina':'ba',montenegro:'me',albania:'al','north macedonia':'mk',kosovo:'xk',greece:'gr',turkey:'tr','türkiye':'tr',turkiye:'tr',switzerland:'ch',austria:'at',hungary:'hu',romania:'ro',bulgaria:'bg',ukraine:'ua',russia:'ru',georgia:'ge',armenia:'am',israel:'il',morocco:'ma',algeria:'dz',tunisia:'tn',egypt:'eg',nigeria:'ng',ghana:'gh',senegal:'sn',"ivory coast":'ci',"cote d'ivoire":'ci',"côte d'ivoire":'ci',cameroon:'cm',mali:'ml','burkina faso':'bf',guinea:'gn','dr congo':'cd','congo dr':'cd','democratic republic of the congo':'cd',congo:'cg',gabon:'ga',zambia:'zm','south africa':'za',angola:'ao','cape verde':'cv','cape verde islands':'cv','guinea-bissau':'gw',gambia:'gm',togo:'tg',benin:'bj',japan:'jp','south korea':'kr','korea republic':'kr',australia:'au','new zealand':'nz',china:'cn',iran:'ir','saudi arabia':'sa',qatar:'qa',iraq:'iq',uzbekistan:'uz',indonesia:'id',luxembourg:'lu',cyprus:'cy',estonia:'ee',latvia:'lv',lithuania:'lt',belarus:'by',moldova:'md','faroe islands':'fo',suriname:'sr',curacao:'cw','curaçao':'cw',haiti:'ht','costa rica':'cr',honduras:'hn',panama:'pa',guadeloupe:'gp',martinique:'mq','french guiana':'gf',comoros:'km',madagascar:'mg',mozambique:'mz',zimbabwe:'zw',kenya:'ke',tanzania:'tz',uganda:'ug',sudan:'sd',libya:'ly','equatorial guinea':'gq','central african republic':'cf',sierraleone:'sl','sierra leone':'sl',liberia:'lr',mauritania:'mr',burundi:'bi',rwanda:'rw'};
+function natFlagU(nat,href){if(href)return href;const k=EN2ISO[String(nat||'').toLowerCase().trim()]||CTC[String(nat||'').toLowerCase().trim()];return k?'https://flagcdn.com/w80/'+k+'.png':''}
+const lgById=id=>LG.find(l=>l.id===id);
+const MPSIL='<svg viewBox="0 0 120 120" class="mpsil" aria-hidden="true"><defs><linearGradient id="mpsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity=".18"/></linearGradient></defs><circle cx="60" cy="42" r="21" fill="url(#mpsg)"/><path d="M18 116c2-27 19-43 42-43s40 16 42 43z" fill="url(#mpsg)"/><text x="60" y="52" text-anchor="middle" font-size="28" font-weight="800" fill="currentColor" opacity=".9">?</text></svg>';
+function mpTiles(g,a){const num=(x,y)=>{x=+x;y=+y;if(!x||!y)return['x',''];if(x===y)return['ok',''];return[Math.abs(x-y)<=2?'near':'x',y>x?'up':'dn']};const ag=num(g.age,a.age),no=num(g.no,a.no);const L=lgById(g.lg);const fu=natFlagU(g.nat,g.fl);
+ return[{k:'Negara',v:fu?`<img class="mpfl" src="${esc(fu)}" alt="" onerror="this.outerHTML='<b>${esc((g.nat||'?').slice(0,3).toUpperCase())}</b>'">`:`<b>${esc((g.nat||'?').slice(0,3).toUpperCase())}</b>`,c:g.nat&&g.nat===a.nat?'ok':'x',t:g.nat},
+  {k:'Liga',v:L?fl(L):`<b>${esc(g.lg)}</b>`,c:g.lg===a.lg?'ok':'x',t:L?L.nm:''},
+  {k:'Klub',v:crest({nm:g.tm,logo:g.tl}),c:g.tm===a.tm?'ok':'x',t:g.tm},
+  {k:'Posisi',v:`<b>${esc({G:'GK',D:'DEF',M:'MID',F:'FWD'}[g.pos]||g.pos||'?')}</b>`,c:g.pos===a.pos?'ok':'x'},
+  {k:'Usia',v:`<b>${esc(g.age||'?')}</b>${ag[1]?`<i class="mpar ${ag[1]}">${ag[1]==='up'?'▲':'▼'}</i>`:''}`,c:ag[0]},
+  {k:'No.',v:`<b>${esc(g.no||'?')}</b>${no[1]?`<i class="mpar ${no[1]}">${no[1]==='up'?'▲':'▼'}</i>`:''}`,c:no[0]}]}
+mpRender=function(){const st=gmT('mp');st.g=st.g||[];const a=mpAnswer();const b=$('gmb');if(!b||!a)return;const win=st.g.some(n=>n===a.n),over=win||st.g.length>=MP_MAX;
+ const lgs=GM_LG.map(lgById).filter(Boolean);const no=(gmSeed('mpn'+gmDay())%900)+100;
+ const rows=st.g.slice().reverse().map(n=>{const r=GDB.p.find(x=>x[0]===n);if(!r)return'';const g=gdbP(r);const ok=n===a.n;const T=mpTiles(g,a);
+  return `<div class="mpg ${ok?'win':''}"><div class="mpgh">${avatar({n:g.n,img:g.img,tm:g.tm},'sm')}<span><b>${esc(g.n)}</b><small>${esc(g.tm)}</small></span><em>#${st.g.indexOf(n)+1}</em></div><div class="mpgt">${T.map(c=>`<div class="mpt ${c.c}"><div class="mptv">${c.v}</div><small>${c.k}</small></div>`).join('')}</div></div>`}).join('');
+ const dots=Array.from({length:MP_MAX},(_,i)=>{const n=st.g[i];return `<i class="${n?(n===a.n?'w':'u'):''}"></i>`}).join('');
+ b.innerHTML=`<div class="mpcard ${over?(win?'won':'lost'):''}">
+  <div class="mpbg"></div>
+  <div class="mpcl">${over?avatar({n:a.n,img:a.img,tm:a.tm},'xl'):`<div class="mpsilw">${MPSIL}</div>`}</div>
+  <div class="mpcr"><small>Pemain misterius #${no}</small><b>${over?esc(a.n):'Siapa dia?'}</b>${over?`<span class="mpans">${crest({nm:a.tm,logo:a.tl})}<em>${esc(a.tm)}</em>${natFlagU(a.nat,a.fl)?`<img class="mpfl sm" src="${esc(natFlagU(a.nat,a.fl))}" alt="">`:''}</span><p class="${win?'gwin':'glose'}">${win?`Benar di tebakan ke-${st.g.length}!`:'Kesempatan habis, coba lagi besok.'}</p>`:`<div class="mplgs">${lgs.map(l=>`<span title="${esc(l.nm)}">${fl(l)}</span>`).join('')}</div><small class="mphint">Bermain di salah satu liga ini</small>`}</div>
+ </div>
+ <div class="mpdots">${dots}<span>${over?'':`Sisa <b>${MP_MAX-st.g.length}</b> tebakan`}</span></div>
+ <div class="mplegend"><span class="ok">Sama</span><span class="near">Dekat ±2</span><span class="x">Beda</span><span class="ar2">▲▼ lebih besar / kecil</span></div>
+ ${over?`<button class="pbtn gmshare" data-gmshare="mp">Bagikan hasil</button>`:`<div class="gmin"><input id="gmq" placeholder="Ketik nama pemain..." autocomplete="off"><div id="gmsug"></div></div>`}
+ ${rows||'<div class="mpempty">Mulai dengan menebak pemain mana saja. Setiap kotak akan memberi petunjuk: negara, liga, klub, posisi, usia dan nomor punggung.</div>'}`;
+ if(!over)gmBindSearch(n=>{if(st.g.includes(n))return;st.g.push(n);if(n===a.n||st.g.length>=MP_MAX){st.done=1;st.win=n===a.n?1:0;gmStreak()}gmSave();mpRender()},v=>gmSearch(v,7).map(r=>({n:r[0],sub:GDB.T[r[1]][0],img:r[7],tl:GDB.T[r[1]][1]})))};
+/* saran nama: tampilkan logo klub */
+gmBindSearch=function(pick,src){const q=$('gmq'),sg=$('gmsug');if(!q)return;const show=()=>{const v=q.value;const R=src?src(v):gmSearch(v,7).map(r=>({n:r[0],sub:GDB.T[r[1]][0],img:r[7],tl:GDB.T[r[1]][1]}));
+ sg.innerHTML=R.map(x=>`<button data-gmpick="${esc(x.n)}">${avatar({n:x.n,img:x.img||'',tm:x.sub||''},'sm')}<span><b>${esc(x.n)}</b>${x.sub?`<small>${crest({nm:x.sub,logo:x.tl||''})}${esc(x.sub)}</small>`:''}</span></button>`).join('')};
+ q.addEventListener('input',show);sg.addEventListener('click',e=>{const b=e.target.closest('[data-gmpick]');if(!b)return;q.value='';sg.innerHTML='';pick(b.dataset.gmpick)});q.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=sg.querySelector('[data-gmpick]');if(b)b.click();else if(src&&q.value.trim()){pick(q.value.trim());q.value=''}}})};
+/* Tebak Rating: logo tim & liga */
+{const _tr=trRender;trRender=function(){_tr.apply(this,arguments);try{const st=gmT('tr');const P=st.P;if(!P)return;const i=Math.min(st.gs.length,2);const p=P[i];const m=document.querySelector('#gmb .gmtrm');if(m&&st.gs.length<3){const L=lgById(p.lg);m.innerHTML=`<small>${L?fl(L):''} ${esc(L?L.nm:'')} · ${esc(new Date(p.t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}))}</small><div class="gmtrr"><span>${crest({nm:p.mh})}<b>${esc(p.mh)}</b></span><em>${p.sh} - ${p.sa}</em><span>${crest({nm:p.ma})}<b>${esc(p.ma)}</b></span></div>`}
+ const h=document.querySelector('#gmb .trhd small');if(h&&p&&st.gs.length<3)h.innerHTML=`${crest({nm:p.tm})} ${esc(p.tm)} · ${esc({G:'Kiper',D:'Bek',M:'Gelandang',F:'Penyerang'}[p.ln]||'')}`}catch(e){}}}
+/* Starting XI: logo tim & lawan */
+{const _sx=sxRender;sxRender=function(){_sx.apply(this,arguments);try{const L=sxToday();const m=document.querySelector('#gmb .sxm b');if(m)m.innerHTML=`<span class="sxt">${crest({nm:L.t})}<i>${esc(L.t)}</i></span><em class="sxs">${esc(L.s)}</em><span class="sxt">${crest({nm:L.o})}<i>${esc(L.o)}</i></span>`;const h=document.querySelector('#gmb .sxhd b');if(h)h.innerHTML=`${crest({nm:L.t})} ${esc(L.t)}`}catch(e){}}}
+/* Jenjang Karier: logo tim nasional */
+{const _jk=jkRender;jkRender=function(){_jk.apply(this,arguments);try{document.querySelectorAll('#gmb .jkl').forEach(el=>{if(el.querySelector('img'))return;const c=el.nextElementSibling;const nm=c&&!c.classList.contains('hid')?c.querySelector('b').textContent:'';if(!nm)return;const t=nm.replace(/ national (association )?football team| tim nasional.*$/i,'').trim();const h=crest({nm:t});if(h&&/<img/.test(h))el.innerHTML=h})}catch(e){}}}
+
+/* ---- Trending pekan ini ---- */
+const BIGC=['real madrid','barcelona','manchester city','man city','liverpool','arsenal','manchester united','man united','chelsea','tottenham','bayern','dortmund','psg','paris','juventus','inter','milan','napoli','atletico','atlético','newcastle','aston villa','roma','leverkusen','benfica','porto','sporting','ajax','persib','persija','persebaya','arema','bali united','dewa united'];
+const TRLW={ucl:40,epl:32,laliga:30,seriea:26,bundes:26,ligue1:22,uel:22,fac:18,cdr:18,uecl:14,lig1:16,ina:16};
+function trScore(m){let s=TRLW[m.lg]||6;const big=t=>BIGC.some(k=>deacc(String(t.nm||'')).toLowerCase().includes(k));if(big(m.h))s+=14;if(big(m.a))s+=14;if(big(m.h)&&big(m.a))s+=18;if(isLive(m))s+=25;const st=state(m);if(st==='F'){s+=Math.min(12,(m.sh+m.sa)*2);if(Math.abs(m.sh-m.sa)<=1)s+=4}
+ try{if(favs.includes(m.h.nm)||favs.includes(m.a.nm))s+=30}catch(e){}const d=Math.abs(m.t-Date.now())/864e5;s-=d*2;return s}
+function trendList(){const now=Date.now();const pool=M.filter(m=>m&&m.h&&m.a&&m.t>now-4*864e5&&m.t<now+4*864e5&&state(m)!=='P');try{Object.values(PASTD).forEach(d=>Object.values(d).forEach(x=>{if(x.t>now-4*864e5&&!pool.some(m=>m.id===x.id))pool.push(x)}))}catch(e){}
+ const seen=new Set();return pool.map(m=>({m,s:trScore(m)})).sort((a,b)=>b.s-a.s).filter(x=>{const k=x.m.h.nm+'|'+x.m.a.nm;if(seen.has(k))return false;seen.add(k);return true}).slice(0,8).map(x=>x.m)}
+const TRPH={};
+function trCard(m){const L=lgById(m.lg)||{nm:'',c:['#444','#222']};const s=state(m);const lv=isLive(m);const dt=new Date(m.t);const day=ymd(m.t)===ymd(Date.now())?'Hari ini':dt.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
+ const ph=k=>TRPH[k]?`style="background-image:url('${esc(TRPH[k])}')"`:'';const kh=(L.id||'')+'|'+(m.h.id||m.h.nm),ka=(L.id||'')+'|'+(m.a.id||m.a.nm);
+ return `<button class="trc" data-mid="${esc(m.id)}"><div class="trph"><i class="h ${TRPH[kh]?'on':''}" data-trk="${esc(kh)}" ${ph(kh)}></i><i class="a ${TRPH[ka]?'on':''}" data-trk="${esc(ka)}" ${ph(ka)}></i><span class="trsh"></span></div>
+ <div class="trtop"><span>${fl(L)}<em>${esc(L.nm||'')}</em></span>${lv?`<b class="trlv">LIVE ${esc(stTxt(m)[0])}</b>`:`<small>${s==='F'?'FT · ':''}${esc(day)}</small>`}</div>
+ <div class="trmid"><span>${crest(m.h,'big')}<b>${esc(m.h.nm)}</b></span><em>${s==='S'?esc(hm(m.t)):`${m.sh} - ${m.sa}`}</em><span>${crest(m.a,'big')}<b>${esc(m.a.nm)}</b></span></div></button>`}
+async function trPhotos(list){for(const m of list){const L=lgById(m.lg);if(!L||!L.es)continue;for(const t of [m.h,m.a]){const k=L.id+'|'+(t.id||t.nm);if(TRPH[k]!==undefined)continue;TRPH[k]=null;try{const u=await teamMoment(t,L);if(u){TRPH[k]=u;const im=new Image();im.onload=()=>{document.querySelectorAll(`.trc i[data-trk="${CSS.escape(k)}"]`).forEach(el=>{el.style.backgroundImage=`url('${u}')`;el.classList.add('on')})};im.src=u}}catch(e){}}}}
+function trendSig(L){return L.map(m=>m.id+':'+m.sh+'-'+m.sa+':'+state(m)+':'+(m.clk||'')).join(',')}
+function trendHTML(){const L=trendList();if(L.length<2)return'';return `<section class="trend" data-sig="${esc(trendSig(L))}"><div class="trhd2"><b>Trending pekan ini</b><small>${L.length} laga</small></div><div class="trsc2">${L.map(trCard).join('')}</div></section>`}
+{const _r3=render;render=function(){const r=_r3.apply(this,arguments);try{if(tab==='skor'&&!q&&(view===ymd(Date.now())||view==='live')&&SKF!=='done'){const mn=document.querySelector('main');if(mn){const old=mn.querySelector('.trend');if(old&&old.dataset.sig===trendSig(trendList())&&mn.contains(old))return r;const sc=old&&old.querySelector('.trsc2')?old.querySelector('.trsc2').scrollLeft:0;const h=trendHTML();
+ if(old)old.remove();if(h){const anchor=mn.querySelector('#mypin')||mn.querySelector('#sjhero');if(anchor)anchor.insertAdjacentHTML('afterend',h);else mn.insertAdjacentHTML('afterbegin',h);const ns=mn.querySelector('.trend .trsc2');if(ns&&sc)ns.scrollLeft=sc;if(!SAVE)setTimeout(()=>trPhotos(trendList()),400)}}}}catch(e){}return r}}
 
 /* ================= 7.0: Firebase (data bersama: vote, peringkat, obrolan laga, komentar berita) ================= */
 const FB={k:'AIzaSyCIqe8tbRdBTciPLeNt44C4Up7FpEjbI8Y',p:'hawasscore'};
