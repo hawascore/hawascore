@@ -2452,7 +2452,7 @@ const AF_KEY=(window.HAWA_AF_KEY||'');const AF_BASE='https://v3.football.api-spo
 const lsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}};const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let AFT=lsJ('hawa_aft',{}),AFS=lsJ('hawa_afs',{}),AFQ=lsJ('hawa_afq',{d:'',n:0}),AFERR='',AFT0=0;let PHW=lsJ('hawa_phw',{});
 const afDay=()=>new Date().toISOString().slice(0,10);
-function afLeft(){if(AFQ.d!==afDay())AFQ={d:afDay(),n:0};return 95-AFQ.n}
+function afLeft(){if(AFQ.d!==afDay())AFQ={d:afDay(),n:0,f:0};return 95-AFQ.n}
 let AFFG=0;
 async function afGet(path,bg){if(!AF_KEY||!(window.HawaNet&&window.HawaNet.getAsyncTok))throw new Error('tanpa key');if(afLeft()<=0)throw new Error('jatah harian habis');
  if(bg){const t0=Date.now();while(AFFG>0&&Date.now()-t0<25000)await new Promise(r=>setTimeout(r,400))}else AFFG++;try{
@@ -2465,9 +2465,9 @@ function afMatch(espn,list){const a=nN(espn);if(!a)return null;const at=a.split(
   if(at.length>2&&bt.length>=2&&at.slice(-2).join(' ')===bt.slice(-2).join(' '))best=best||p}return best}
 async function afTeamId(nm){if(AFT[nm]!==undefined)return AFT[nm];const T=A_(TIDX).find(t=>t.nm===nm)||M.map(m=>[m.h,m.a]).flat().find(t=>t.nm===nm)||{};const q=deacc(T.full||nm).replace(/[^A-Za-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();if(q.length<3){AFT[nm]=0;return 0}
  const j=await afGet('teams?search='+encodeURIComponent(q));const R=A_(j&&j.response).map(x=>x.team).filter(Boolean);const k=nN(q);const t=R.find(x=>nN(x.name)===k)||R.find(x=>!x.national)||R[0];AFT[nm]=t?t.id:0;lsS('hawa_aft',AFT);return AFT[nm]}
-async function afSquad(nm){const id=await afTeamId(nm);if(!id)return null;const c=AFS[id];if(c&&Date.now()-c.t<7*864e5)return c.p;
+async function afSquad(nm){const id=await afTeamId(nm);if(!id)return null;const c=AFS[id];if(c&&Date.now()-c.t<30*864e5)return c.p;
  const j=await afGet('players/squads?team='+id);const P=A_(A_(j&&j.response)[0]&&j.response[0].players).filter(p=>p&&p.name&&/^https:/.test(p.photo||'')).map(p=>[p.name,p.photo,p.number==null?'':p.number,p.position||'']);
- AFS[id]={t:Date.now(),p:P};const ks=Object.keys(AFS);if(ks.length>80){ks.sort((a,b)=>AFS[a].t-AFS[b].t).slice(0,ks.length-80).forEach(k=>delete AFS[k])}lsS('hawa_afs',AFS);return P}
+ AFS[id]={t:Date.now(),p:P};const ks=Object.keys(AFS);if(ks.length>220){ks.sort((a,b)=>AFS[a].t-AFS[b].t).slice(0,ks.length-220).forEach(k=>delete AFS[k])}lsS('hawa_afs',AFS);return P}
 let afBusy=false;const afQ=[];
 async function afRun(){if(afBusy)return;afBusy=true;try{while(afQ.length){const[tm,names]=afQ.shift();if(names.every(n=>PHC[n]))continue;try{const P=await afSquad(tm);if(P)names.forEach(n=>{if(PHC[n])return;const p=afMatch(n,P);if(p){PHC[n]=p[1];phApply(n,p[1])}});lsS('hawa_ph',PHC)}catch(e){if(/tanpa key|jatah/.test(e.message)){afQ.length=0;break}}}}finally{afBusy=false;names2old()}}
 function names2old(){document.querySelectorAll('.pa').forEach(el=>{const n=el.dataset.pn;if(n&&!PHC[n]&&!PHMISS[n]&&!el.querySelector('img')&&!phQ.includes(n))phQ.push(n)});phRun()}
@@ -3183,8 +3183,8 @@ let AFDAY={};try{AFDAY=JSON.parse(localStorage.getItem('hawa_afday')||'{}')}catc
 const myTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Jakarta'}catch(e){return'Asia/Jakarta'}})();
 const locYMD=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const AFST=s=>/^(NS|TBD)$/.test(s)?'S':s==='HT'?'H':/^(1H|2H|ET|BT|P|LIVE|INT)$/.test(s)?'L':/^(FT|AET|PEN)$/.test(s)?'F':'P';
-async function afFixturesDay(ds){const c=AFDAY[ds];const today=locYMD(Date.now());const ttl=ds<today?7*864e5:ds===today?(c&&c.live?8*6e4:20*6e4):6*36e5;
- if(c&&Date.now()-c.t<ttl)return c.v;if(!afOK(25))return c?c.v:[];
+async function afFixturesDay(ds){const c=AFDAY[ds];const today=locYMD(Date.now());const ttl=ds<today?30*864e5:ds===today?(c&&c.live?15*6e4:45*6e4):12*36e5;
+ if(c&&Date.now()-c.t<ttl)return c.v;if(!afOK(40)||(AFQ.f||0)>=30)return c?c.v:[];AFQ.f=(AFQ.f||0)+1;
  try{const j=await afGet('fixtures?date='+ds+'&timezone='+encodeURIComponent(myTZ),1);try{A_(j&&j.response).forEach(f=>{const T=f&&f.teams;if(!T)return;[T.home,T.away].forEach(t=>{if(t&&t.id&&t.name&&!AFT[t.name])AFT[t.name]=t.id})});lsS('hawa_aft',AFT)}catch(e){}const v=A_(j&&j.response).filter(f=>f&&f.league&&AFL2[f.league.id]&&f.fixture&&f.teams).map(f=>({id:f.fixture.id,lg:AFL2[f.league.id],t:(+f.fixture.timestamp||0)*1000,st:f.fixture.status&&f.fixture.status.short||'NS',el:f.fixture.status&&f.fixture.status.elapsed,ex:f.fixture.status&&f.fixture.status.extra,hn:f.teams.home.name,hl:f.teams.home.logo,hid:f.teams.home.id,an:f.teams.away.name,al:f.teams.away.logo,aid:f.teams.away.id,gh:f.goals&&f.goals.home,ga:f.goals&&f.goals.away,ven:f.fixture.venue&&f.fixture.venue.name||'',rd:f.league.round||''}));
   AFDAY[ds]={t:Date.now(),v,live:v.some(x=>/^(1H|2H|HT|ET|BT|P|LIVE|INT)$/.test(x.st))};const ks=Object.keys(AFDAY).sort();while(ks.length>12)delete AFDAY[ks.shift()];try{localStorage.setItem('hawa_afday',JSON.stringify(AFDAY))}catch(e){}return v}catch(e){return c?c.v:[]}}
 function afToM(f){const r=afToM0(f);const d=typeof AFDET!=='undefined'&&AFDET[r.id];if(d&&d.det){r.det=d.det;if(d.t>((AFDAY[locYMD(r.t)]||{}).t||0)){r.s=d.s;r.clk=d.clk;r.sh=d.sh;r.sa=d.sa}}return r}
@@ -3235,6 +3235,12 @@ async function afLineupPhotos(m){const x=m&&AFXM[m.id];if(!x||!x.id||state(m)===
  /* ketuk tab yang sedang aktif = gulir halus ke atas */
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.unb>button.on,.bot button.on');if(b&&window.scrollY>40){try{window.scrollTo({top:0,behavior:'smooth'})}catch(_){window.scrollTo(0,0)}}},true);
 }
+
+/* 7.3.1: foto hemat jatah — tim favorit diambil duluan saat HP santai, foto disimpan permanen */
+function phPrefetchFav(){try{if(SAVE||!afOK(45))return;const T=[...new Set([].concat(typeof favs!=='undefined'?favs:[],(typeof PS!=='undefined'&&PS.pinTeam)?[PS.pinTeam]:[]))].filter(Boolean).slice(0,8);
+ let i=0;const next=()=>{if(i>=T.length||!afOK(45))return;const nm=T[i++];const id=AFT[nm];if(id&&AFS[id]&&Date.now()-AFS[id].t<30*864e5)return next();
+  afSquad(nm).then(P=>{if(P){let ch=0;P.forEach(p=>{if(p[0]&&p[1]&&!PHC[p[0]]){PHC[p[0]]=p[1];ch=1}});if(ch)lsS('hawa_ph',PHC)}}).catch(()=>{}).finally(()=>setTimeout(next,500))};next()}catch(e){}}
+setTimeout(()=>{(window.requestIdleCallback||(f=>setTimeout(f,1)))(phPrefetchFav)},15000);
 
 /* ================= 7.0: Firebase (data bersama: vote, peringkat, obrolan laga, komentar berita) ================= */
 const FB={k:'AIzaSyCIqe8tbRdBTciPLeNt44C4Up7FpEjbI8Y',p:'hawasscore'};
