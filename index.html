@@ -641,6 +641,9 @@ body.m-sj.nav-big .ulvb .rdr .ico{width:27px;height:27px}
 .npv-big i{left:0;right:0;bottom:0;height:16px;background:var(--pn);box-shadow:0 -1px 0 var(--ln)}.npv-big i+i{left:16%;right:auto;width:8%;bottom:4px;height:8px;border-radius:2px;background:#c43f24;box-shadow:none}
 body.m-sj .ulg3,body.m-sjd .ulg3{background:var(--pn)!important;background-image:none!important;box-shadow:none!important;border:1.5px solid var(--ln);padding:7px}
 body.m-sj .ulg3 img,body.m-sj .ulg3 .lgo{background:transparent!important;border-radius:0!important;object-fit:contain}
+.twr>span.pa{flex:none!important;min-width:0}
+.lvfb{display:flex;align-items:center;gap:8px;margin:4px 2px 10px;padding:10px 14px;border-radius:16px;background:var(--pn);border:1px solid var(--ln);color:var(--dim);font-size:13px}
+.lvfb b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1100,7 +1103,8 @@ function listHTML(ms,empty){if(!ms.length)return empty?`<div class="empty">${emp
  return `<section class="lg lgx"><div class="lgh">${fl(l)}<div><b>${esc(l.nm)}</b><small>${esc(l.ct)}</small></div><button class="lstar ${favL.includes(l.id)?'on':''}" data-lfav="${l.id}" aria-label="Liga favorit">${favL.includes(l.id)?'<svg class="ico f" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.3l2.7 5.5 6 .9-4.35 4.25 1 6-5.35-2.8-5.35 2.8 1-6L3.3 9.7l6-.9z"/></svg>':'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.3l2.7 5.5 6 .9-4.35 4.25 1 6-5.35-2.8-5.35 2.8 1-6L3.3 9.7l6-.9z"/></svg>'}</button>${nl?`<span class="cnt">${nl} LIVE</span>`:''}<button class="more chev" data-lgp="${l.id}" aria-label="Halaman liga">&#8250;</button></div>${lm.map(row).join('')}</section>`}).join('')}
 function errBanner(){return(!LIVE&&(window.HawaNet||/[?&]app=1/.test(location.search))&&lastErr)?`<div style="background:#3a1212;border:1px solid var(--live);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px"><b style="color:var(--live)">Data live gagal dimuat</b><br>${esc(lastErr)}${fdErr?'<br>Cadangan: '+esc(fdErr):''}<br><button class="lnk" id="retry" style="float:right">Coba lagi</button><span style="color:var(--dim)">Versi: ${location.protocol==='file:'?'bawaan APK':'website'} · jalur: ${useBridge?'Android':'browser'}</span></div>`:''}
 function noteHTML(){return LIVE?`<p class="note">Skor otomatis diperbarui tiap 20 detik. Data: ${DS==='fd'?'football-data.org (cadangan)':'ESPN'}.</p>`:`<p class="note">${window.HawaNet?'Gagal mengambil data live'+(lastErr?' ('+esc(lastErr)+')':'')+'. Cek koneksi internet lalu ketuk tombol muat ulang di kanan atas. ':''}Skor per Minggu 20 Des 2026 pukul 04.45 WIB; menit laga berjalan otomatis dari waktu itu. Statistik, kejadian dan susunan pemain per 22.40 WIB. Halaman di Claude tidak bisa memuat data dari internet, jadi skor tidak berubah sendiri. Logo tim dari football-data.org dan ESPN; data pemain dari ESPN.</p>`}
-function renderSkor(){const qq=q.toLowerCase();let ms=M.filter(m=>view==='live'?isLive(m):ymd(m.t)===view);if(SKF==='done'&&view!=='live')ms=ms.filter(m=>state(m)==='F');{const lf=isU()?(PS.pinLg||'all'):lgF;if(lf!=='all')ms=ms.filter(m=>m.lg===lf)}if(qq)ms=M.filter(m=>(m.h.nm+' '+m.a.nm+' '+(m.h.full||'')+' '+(m.a.full||'')).toLowerCase().includes(qq));
+let LIVEFB=false;
+function renderSkor(){const qq=q.toLowerCase();let ms=M.filter(m=>view==='live'?isLive(m):ymd(m.t)===view);LIVEFB=false;if(view==='live'&&!ms.length&&!qq){const td=ymd(Date.now());ms=M.filter(m=>ymd(m.t)===td);LIVEFB=ms.length>0}if(SKF==='done'&&view!=='live')ms=ms.filter(m=>state(m)==='F');{const lf=isU()?(PS.pinLg||'all'):lgF;if(lf!=='all')ms=ms.filter(m=>m.lg===lf)}if(qq)ms=M.filter(m=>(m.h.nm+' '+m.a.nm+' '+(m.h.full||'')+' '+(m.a.full||'')).toLowerCase().includes(qq));
  const fm=!qq&&(favs.length||Object.keys(WM).length)?ms.filter(isFavM):[];const fo=m=>{const i=Math.min(...[m.h.nm,m.a.nm].map(n=>favs.includes(n)?favs.indexOf(n):99));return i*1e13+m.t};
  $('main').innerHTML=errBanner()+myBanner()+`<input class="srch" id="q" placeholder="Cari tim, pemain, liga..." value="${esc(q)}" autocomplete="off">${q?'':lgBar()}${fm.length?`<section class="lg" style="border-color:var(--acc)"><div class="lgh"><span class="fl" style="background:var(--acc)"></span><div><b><svg class="ico f" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.3l2.7 5.5 6 .9-4.35 4.25 1 6-5.35-2.8-5.35 2.8 1-6L3.3 9.7l6-.9z"/></svg> Tim favoritmu</b><small>${fm.length} laga</small></div></div>${fm.sort((a,b)=>fo(a)-fo(b)).map(row).join('')}</section>`:''}${listHTML(ms,q?(qq.length>=2?'':'Tim tidak ditemukan.'):view==='live'?'Tidak ada laga yang sedang berlangsung.':'Tidak ada laga di tanggal ini.')}${noteHTML()}`;
  if(qq.length>=2){{const g0=document.getElementById('gsr');const gh='<div id="gsr">'+gsrHTML(qq)+'</div>';if(g0)g0.outerHTML=gh;else $('main').insertAdjacentHTML('beforeend',gh)};gSearch(qq)}fillMyBanner();
@@ -2359,9 +2363,11 @@ const lsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catc
 let AFT=lsJ('hawa_aft',{}),AFS=lsJ('hawa_afs',{}),AFQ=lsJ('hawa_afq',{d:'',n:0}),AFERR='',AFT0=0;let PHW=lsJ('hawa_phw',{});
 const afDay=()=>new Date().toISOString().slice(0,10);
 function afLeft(){if(AFQ.d!==afDay())AFQ={d:afDay(),n:0};return 95-AFQ.n}
-async function afGet(path){if(!AF_KEY||!(window.HawaNet&&window.HawaNet.getAsyncTok))throw new Error('tanpa key');if(afLeft()<=0)throw new Error('jatah harian habis');
- const w=7000-(Date.now()-AFT0);if(w>0)await new Promise(r=>setTimeout(r,w));AFT0=Date.now();AFQ.n++;lsS('hawa_afq',AFQ);
- const j=await viaBridgeTok(AF_BASE+path,'AF:'+AF_KEY);const er=j&&j.errors;if(er&&(Array.isArray(er)?er.length:Object.keys(er).length)){AFERR=Array.isArray(er)?er.join(', '):Object.values(er).join(', ');if(/limit|quota|requests/i.test(AFERR)){AFQ.n=999;lsS('hawa_afq',AFQ)}throw new Error(AFERR)}AFERR='';return j}
+let AFFG=0;
+async function afGet(path,bg){if(!AF_KEY||!(window.HawaNet&&window.HawaNet.getAsyncTok))throw new Error('tanpa key');if(afLeft()<=0)throw new Error('jatah harian habis');
+ if(bg){const t0=Date.now();while(AFFG>0&&Date.now()-t0<25000)await new Promise(r=>setTimeout(r,400))}else AFFG++;try{
+ const w=6200-(Date.now()-AFT0);if(w>0)await new Promise(r=>setTimeout(r,w));AFT0=Date.now();AFQ.n++;lsS('hawa_afq',AFQ);
+ const j=await viaBridgeTok(AF_BASE+path,'AF:'+AF_KEY);const er=j&&j.errors;if(er&&(Array.isArray(er)?er.length:Object.keys(er).length)){AFERR=Array.isArray(er)?er.join(', '):Object.values(er).join(', ');if(/limit|quota|requests/i.test(AFERR)){AFQ.n=999;lsS('hawa_afq',AFQ)}throw new Error(AFERR)}AFERR='';return j}finally{if(!bg)AFFG=Math.max(0,AFFG-1)}}
 const nN=x=>deacc(String(x||'')).toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 function afMatch(espn,list){const a=nN(espn);if(!a)return null;const at=a.split(' ');const last=at[at.length-1],fi=at[0][0];let best=null;
  for(const p of list){const b=nN(p[0]);if(!b)continue;if(b===a)return p;const bt=b.split(' ');const bl=bt[bt.length-1];
@@ -2373,7 +2379,7 @@ async function afSquad(nm){const id=await afTeamId(nm);if(!id)return null;const 
  const j=await afGet('players/squads?team='+id);const P=A_(A_(j&&j.response)[0]&&j.response[0].players).filter(p=>p&&p.name&&/^https:/.test(p.photo||'')).map(p=>[p.name,p.photo,p.number==null?'':p.number,p.position||'']);
  AFS[id]={t:Date.now(),p:P};const ks=Object.keys(AFS);if(ks.length>80){ks.sort((a,b)=>AFS[a].t-AFS[b].t).slice(0,ks.length-80).forEach(k=>delete AFS[k])}lsS('hawa_afs',AFS);return P}
 let afBusy=false;const afQ=[];
-async function afRun(){if(afBusy)return;afBusy=true;try{while(afQ.length){const[tm,names]=afQ.shift();try{const P=await afSquad(tm);if(P)names.forEach(n=>{if(PHC[n])return;const p=afMatch(n,P);if(p){PHC[n]=p[1];phApply(n,p[1])}});lsS('hawa_ph',PHC)}catch(e){if(/tanpa key|jatah/.test(e.message)){afQ.length=0;break}}}}finally{afBusy=false;names2old()}}
+async function afRun(){if(afBusy)return;afBusy=true;try{while(afQ.length){const[tm,names]=afQ.shift();if(names.every(n=>PHC[n]))continue;try{const P=await afSquad(tm);if(P)names.forEach(n=>{if(PHC[n])return;const p=afMatch(n,P);if(p){PHC[n]=p[1];phApply(n,p[1])}});lsS('hawa_ph',PHC)}catch(e){if(/tanpa key|jatah/.test(e.message)){afQ.length=0;break}}}}finally{afBusy=false;names2old()}}
 function names2old(){document.querySelectorAll('.pa').forEach(el=>{const n=el.dataset.pn;if(n&&!PHC[n]&&!PHMISS[n]&&!el.querySelector('img')&&!phQ.includes(n))phQ.push(n)});phRun()}
 function afScan(){if(SAVE)return;const by={};document.querySelectorAll('.pa[data-tm]').forEach(el=>{const n=el.dataset.pn,t=el.dataset.tm;if(!n||!t||PHC[n]||el.querySelector('img'))return;(by[t]=by[t]||new Set()).add(n)});
  const ok=AF_KEY&&window.HawaNet&&window.HawaNet.getAsyncTok&&afLeft()>0;Object.entries(by).forEach(([t,s])=>{if(ok&&AFT[t]!==0)afQ.push([t,[...s]])});if(afQ.length)afRun();else names2old()}
@@ -2384,7 +2390,7 @@ async function wmFind(n){const s=await getJ('https://www.wikidata.org/w/api.php?
  const q=await getJ('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=240&titles='+encodeURIComponent('File:'+f));const pg=q&&q.query&&q.query.pages;const ii=pg&&A_(Object.values(pg)[0]&&Object.values(pg)[0].imageinfo)[0];if(!ii||!/^https:/.test(ii.thumburl||''))return'';
  const md=ii.extmetadata||{};const strip=x=>String(x&&x.value||'').replace(/<[^>]*>/g,'').trim().slice(0,80);PHW[n]={a:strip(md.Artist)||'tidak diketahui',l:strip(md.LicenseShortName)||'lihat Commons',u:ii.descriptionurl||''};lsS('hawa_phw',PHW);return ii.thumburl}
 {const _pf=phFind;phFind=async function(n){let u='';try{u=await _pf(n)}catch(e){}if(u){if(PHW[n]){delete PHW[n];lsS('hawa_phw',PHW)}return u}try{return await wmFind(n)}catch(e){return''}}}
-{const _pl=phLoad;phLoad=function(){if(SAVE)return;setTimeout(afScan,1200)}}
+{const _pl=phLoad;phLoad=function(){if(SAVE)return;setTimeout(afScan,(()=>{try{return openId&&AFXM[openId]?7500:1200}catch(e){return 1200}})())}}
 function phCredit(n){const w=PHW[n];return w&&PHC[n]?`<p class="mute phcr">Foto: ${esc(w.a)} · ${esc(w.l)} · Wikimedia Commons</p>`:''}
 
 /* ================= 5.5: gambar setelah laga gaya "Now Playing" ================= */
@@ -2585,7 +2591,7 @@ function lgWant(u){if(!u||LGC[u]||LGWQ.has(u)||SAVE)return;LGWQ.add(u);LGQ.push(
 function lgPump(){while(LGN<3&&LGQ.length){const u=LGQ.shift();LGN++;lgFetch(u).then(d=>{if(d&&/^data:image\//.test(d)){lgSave(u,d);document.querySelectorAll('img[data-lk="'+CSS.escape(u)+'"]').forEach(i=>{if(i.src!==d)i.src=d})}else LGWQ.delete(u)}).catch(()=>{LGWQ.delete(u)}).finally(()=>{LGN--;setTimeout(lgPump,60)})}}
 function lgErr(img){const L=(img.dataset.fbs||'').split('|').filter(Boolean);if(L.length){img.dataset.fbs=L.slice(1).join('|');img.src=L[0];return}const p=img.parentNode;if(!p)return;p.classList.remove('img');p.style.background='hsl('+(img.dataset.hu||200)+' 55% 40%)';p.textContent=img.dataset.ch||'?'}
 function crestSrcs(t){const e=espnLogo(t);const mod=crestOf(t.nm);let fd='';const k1=hdN(t.full||''),k2=hdN(t.nm||'');fd=HDC.m[k1]||HDC.m[k2]||(typeof t.logo==='string'&&/crests\.football-data\.org/.test(t.logo)?t.logo:'');
- const list=[];if(e){list.push(LGC[e]||e);if(!LGC[e]){list.push(espnSmall(e));lgWant(e)}}if(fd)list.push(fd);if(mod)list.push(mod);if(!e&&!fd&&typeof t.logo==='string'&&/^https:/.test(t.logo))list.push(t.logo);return{e,list:[...new Set(list)]}}
+ const list=[];if(e){list.push(LGC[e]||e);if(!LGC[e]){list.push(espnSmall(e));lgWant(e)}}if(fd)list.push(fd);if(mod)list.push(mod);if(!e&&!fd&&typeof t.logo==='string'&&/^https:/.test(t.logo))list.push(t.logo);try{const ai=typeof AFT!=='undefined'&&(AFT[t.nm]||AFT[t.full]);if(ai)list.push('https://media.api-sports.io/football/teams/'+ai+'.png')}catch(_){}return{e,list:[...new Set(list)]}}
 
 /* ================= 6.0: perbaikan foto, gol, logo timnas, jadwal tim ================= */
 function sumOk(sum,m){try{if(!sum||typeof sum!=='object'||!m)return false;const c=A_(sum.header&&sum.header.competitions)[0];const id=(c&&c.id)||(sum.header&&sum.header.id);return id!=null&&String(id)===String(m.id)}catch(e){return false}}
@@ -3089,15 +3095,16 @@ const locYMD=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMont
 const AFST=s=>/^(NS|TBD)$/.test(s)?'S':s==='HT'?'H':/^(1H|2H|ET|BT|P|LIVE|INT)$/.test(s)?'L':/^(FT|AET|PEN)$/.test(s)?'F':'P';
 async function afFixturesDay(ds){const c=AFDAY[ds];const today=locYMD(Date.now());const ttl=ds<today?7*864e5:ds===today?(c&&c.live?8*6e4:20*6e4):6*36e5;
  if(c&&Date.now()-c.t<ttl)return c.v;if(!afOK(25))return c?c.v:[];
- try{const j=await afGet('fixtures?date='+ds+'&timezone='+encodeURIComponent(myTZ));const v=A_(j&&j.response).filter(f=>f&&f.league&&AFL2[f.league.id]&&f.fixture&&f.teams).map(f=>({id:f.fixture.id,lg:AFL2[f.league.id],t:(+f.fixture.timestamp||0)*1000,st:f.fixture.status&&f.fixture.status.short||'NS',el:f.fixture.status&&f.fixture.status.elapsed,ex:f.fixture.status&&f.fixture.status.extra,hn:f.teams.home.name,hl:f.teams.home.logo,hid:f.teams.home.id,an:f.teams.away.name,al:f.teams.away.logo,aid:f.teams.away.id,gh:f.goals&&f.goals.home,ga:f.goals&&f.goals.away,ven:f.fixture.venue&&f.fixture.venue.name||'',rd:f.league.round||''}));
+ try{const j=await afGet('fixtures?date='+ds+'&timezone='+encodeURIComponent(myTZ),1);try{A_(j&&j.response).forEach(f=>{const T=f&&f.teams;if(!T)return;[T.home,T.away].forEach(t=>{if(t&&t.id&&t.name&&!AFT[t.name])AFT[t.name]=t.id})});lsS('hawa_aft',AFT)}catch(e){}const v=A_(j&&j.response).filter(f=>f&&f.league&&AFL2[f.league.id]&&f.fixture&&f.teams).map(f=>({id:f.fixture.id,lg:AFL2[f.league.id],t:(+f.fixture.timestamp||0)*1000,st:f.fixture.status&&f.fixture.status.short||'NS',el:f.fixture.status&&f.fixture.status.elapsed,ex:f.fixture.status&&f.fixture.status.extra,hn:f.teams.home.name,hl:f.teams.home.logo,hid:f.teams.home.id,an:f.teams.away.name,al:f.teams.away.logo,aid:f.teams.away.id,gh:f.goals&&f.goals.home,ga:f.goals&&f.goals.away,ven:f.fixture.venue&&f.fixture.venue.name||'',rd:f.league.round||''}));
   AFDAY[ds]={t:Date.now(),v,live:v.some(x=>/^(1H|2H|HT|ET|BT|P|LIVE|INT)$/.test(x.st))};const ks=Object.keys(AFDAY).sort();while(ks.length>12)delete AFDAY[ks.shift()];try{localStorage.setItem('hawa_afday',JSON.stringify(AFDAY))}catch(e){}return v}catch(e){return c?c.v:[]}}
 function afToM(f){const r=afToM0(f);const d=typeof AFDET!=='undefined'&&AFDET[r.id];if(d&&d.det){r.det=d.det;if(d.t>((AFDAY[locYMD(r.t)]||{}).t||0)){r.s=d.s;r.clk=d.clk;r.sh=d.sh;r.sa=d.sa}}return r}
 function afToM0(f){const s=AFST(f.st);return{id:'af'+f.id,af:f.id,afh:f.hid,lg:f.lg,t:f.t,h:{nm:f.hn,logo:f.hl,id:''},a:{nm:f.an,logo:f.al,id:''},sh:f.gh==null?null:+f.gh,sa:f.ga==null?null:+f.ga,s,clk:s==='L'&&f.el!=null?f.el+(f.ex?'+'+f.ex:'')+"'":s==='H'?'HT':'',det:[],venue:f.ven,p:null,txt:f.st,ck:NaN,ckT:Date.now(),rn:'',src:'af'}}
 function sameMatch(m,x){if(m.lg!==x.lg&&!(m.lg==='fri'||x.lg==='fri'||m.lg==='cfr'||x.lg==='cfr'))return false;if(Math.abs((m.t||0)-(x.t||0))>4*36e5)return false;const a=sameT(m.h,x.h)||crN(m.h.nm).includes(crN(x.h.nm).slice(0,5)),b=sameT(m.a,x.a)||crN(m.a.nm).includes(crN(x.a.nm).slice(0,5));if(a&&b)return true;
  if(sameT(m.h,x.a)&&sameT(m.a,x.h))return true;if(Math.abs(m.t-x.t)<15*6e4&&(a||b))return true;return false}
 async function afMerge(ms){if(!AF_KEY||!window.HawaNet)return ms;const ds=view==='live'||view==='fav'||!/^\d{4}-\d\d-\d\d$/.test(view)?locYMD(Date.now()):view;let F=[];try{F=await afFixturesDay(ds)}catch(e){}if(!F.length)return ms;
- const add=[];F.forEach(f=>{const x=afToM(f);if(!okT(x))return;if(ms.some(m=>sameMatch(m,x)))return;add.push(x)});if(add.length){AFADD=add.length}return add.length?ms.concat(add):ms}
-let AFADD=0;
+ const add=[];let ch=0;F.forEach(f=>{const x=afToM(f);if(!okT(x))return;const em=ms.find(m=>sameMatch(m,x));if(em){if(!em.af){AFXM[em.id]={id:f.id,home:f.hid};const sw=sameT(em.h,x.a)&&sameT(em.a,x.h);const hi=sw?f.aid:f.hid,ai=sw?f.hid:f.aid;if(hi&&!AFT[em.h.nm]){AFT[em.h.nm]=hi;ch=1}if(ai&&!AFT[em.a.nm]){AFT[em.a.nm]=ai;ch=1}}return}add.push(x)});if(ch)lsS('hawa_aft',AFT);if(add.length){AFADD=add.length}return add.length?ms.concat(add):ms}
+let AFADD=0;const AFXM={};
+{const _fx=afFixId;afFixId=async function(m){if(m&&AFXM[m.id])return AFXM[m.id];return _fx.apply(this,arguments)}}
 {const _ll=loadLive;loadLive=async function(full){const ms=await _ll.apply(this,arguments);try{return await afMerge(A_(ms))}catch(e){return ms}}}
 /* laga dari sumber kedua: jangan minta ringkasan ESPN, pakai id API-Football langsung */
 {const _gj=getJ;getJ=function(u){if(/summary\?event=af\d/.test(String(u)))return Promise.reject(new Error('bukan laga ESPN'));return _gj.apply(this,arguments)}}
@@ -3108,11 +3115,23 @@ async function afDetail(m){if(!m||!m.af)return;const fin=state(m)==='F';const c=
  try{const j=await afGet('fixtures?id='+m.af);const f=A_(j&&j.response)[0];if(!f)return c;const hid=f.teams&&f.teams.home&&f.teams.home.id;
   const det=A_(f.events).map(e=>{const side=e.team&&e.team.id===hid?0:1;const ty=String(e.type||'').toLowerCase(),dt=String(e.detail||'');let k='';if(ty==='goal'&&!/missed/i.test(dt))k='g';else if(ty==='card')k=/red/i.test(dt)?'r':'y';if(!k)return null;const og=/own/i.test(dt);return{mn:(e.time&&e.time.elapsed!=null?e.time.elapsed+(e.time.extra?'+'+e.time.extra:''):'')+"'",side:og?1-side:side,k,og,pen:/penalty/i.test(dt),who:e.player&&e.player.name||'',ast:e.assist&&e.assist.name||''}}).filter(Boolean);
   if(det.length||fin)m.det=det;
-  const LU=A_(f.lineups);if(LU.length===2){const P=x=>({n:x.player&&x.player.name,no:x.player&&x.player.number!=null?String(x.player.number):'',pos:{G:'G',D:'D',M:'M',F:'F'}[x.player&&x.player.pos]||''});const mk=L=>({form:L.formation||'',start:A_(L.startXI).map(P).filter(p=>p.n),subs:A_(L.substitutes).map(P).filter(p=>p.n)});const H=LU.find(L=>L.team&&L.team.id===hid)||LU[0],A=LU.find(L=>L!==H)||LU[1];const T=[mk(H),mk(A)];T[0].nm=m.h.nm;T[1].nm=m.a.nm;if(T[0].start.length>=7)TSL[m.id]=T}
+  const LU=A_(f.lineups);if(LU.length===2){const P=x=>{const pl=x.player||{};if(pl.id&&pl.name&&!PHC[pl.name]){PHC[pl.name]='https://media.api-sports.io/football/players/'+pl.id+'.png';try{phApply(pl.name,PHC[pl.name])}catch(e){}}return{n:x.player&&x.player.name,no:x.player&&x.player.number!=null?String(x.player.number):'',pos:{G:'G',D:'D',M:'M',F:'F'}[x.player&&x.player.pos]||''}};const mk=L=>({form:L.formation||'',start:A_(L.startXI).map(P).filter(p=>p.n),subs:A_(L.substitutes).map(P).filter(p=>p.n)});const H=LU.find(L=>L.team&&L.team.id===hid)||LU[0],A=LU.find(L=>L!==H)||LU[1];const T=[mk(H),mk(A)];T[0].nm=m.h.nm;T[1].nm=m.a.nm;if(T[0].start.length>=7)TSL[m.id]=T;lsS('hawa_ph',PHC)}
   const st=f.fixture&&f.fixture.status;if(st){m.s=AFST(st.short);if(st.elapsed!=null&&m.s==='L')m.clk=st.elapsed+(st.extra?'+'+st.extra:'')+"'"}if(f.goals){if(f.goals.home!=null)m.sh=+f.goals.home;if(f.goals.away!=null)m.sa=+f.goals.away}
   return AFDET[m.id]={t:Date.now(),fin:m.s==='F',det:m.det,s:m.s,clk:m.clk,sh:m.sh,sa:m.sa}}catch(e){return c}}
 {const _tl=tsdbLineup;tsdbLineup=function(m){if(m&&/^af/.test(String(m.id)))return;return _tl.apply(this,arguments)}}
 {const _om2=openMatch;openMatch=function(id){const r=_om2.apply(this,arguments);try{const m=M.find(x=>x.id===id);if(m&&m.af&&window.HawaNet){const had=!!TSL[m.id],d0=JSON.stringify(m.det);afDetail(m).then(()=>{if(openId!==id)return;if(!had&&TSL[m.id]||JSON.stringify(m.det)!==d0){const b=document.querySelector('#sh [data-d].on')||document.querySelector('#sh [data-d]');if(b)b.click()}})}}catch(e){}return r}}
+
+/* 7.2: foto pemain dari susunan pemain API-Football (1 panggilan per laga, tanpa cari tim) */
+const AFLUP=lsJ('hawa_aflup',{});
+async function afLineupPhotos(m){const x=m&&AFXM[m.id];if(!x||!x.id||state(m)==='S'||AFLUP[x.id])return;if(afLeft()<=8)return;
+ try{const j=await afGet('fixtures/lineups?fixture='+x.id);const R=A_(j&&j.response);if(!R.length)return;let n=0;
+  R.forEach(L=>[].concat(A_(L.startXI),A_(L.substitutes)).forEach(o=>{const p=o&&o.player;if(p&&p.id&&p.name){const u='https://media.api-sports.io/football/players/'+p.id+'.png';n++;
+   const names=[p.name];document.querySelectorAll('.pa[data-pn]').forEach(el=>{const q=el.dataset.pn;if(q&&!PHC[q]&&afMatch(q,[[p.name]]))names.push(q)});
+   names.forEach(k=>{if(!PHC[k]){PHC[k]=u;phApply(k,u)}})}}));
+  if(n>=11){AFLUP[x.id]=1;lsS('hawa_aflup',AFLUP)}lsS('hawa_ph',PHC)}catch(e){}}
+{const _om3=openMatch;openMatch=function(id){const r=_om3.apply(this,arguments);try{const m=M.find(x=>x.id===id);if(m&&!m.af&&AFXM[m.id]&&window.HawaNet)afLineupPhotos(m)}catch(e){}return r}}
+
+{const _rs=renderSkor;renderSkor=function(){const r=_rs.apply(this,arguments);try{if(LIVEFB&&!document.querySelector('main .lvfb')){const f=document.querySelector('main section.lg,main .lgx');if(f)f.insertAdjacentHTML('beforebegin','<div class="lvfb"><span class="lvd"></span><span><b>Belum ada laga live.</b> Ini jadwal hari ini.</span></div>')}}catch(e){}return r}}
 
 /* ================= 7.0: Firebase (data bersama: vote, peringkat, obrolan laga, komentar berita) ================= */
 const FB={k:'AIzaSyCIqe8tbRdBTciPLeNt44C4Up7FpEjbI8Y',p:'hawasscore'};
