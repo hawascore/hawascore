@@ -11,6 +11,7 @@ window.hawaKH=function(){try{if(window.HAWA_AF_KEY||window.HAWA_FD_KEY)return'#h
 (function(){try{if(location.protocol!=='file:'||!window.HawaNet)return;var u=localStorage.getItem('hawa_upd_url');if(u===null)u='https://hawascore.github.io/hawascore';if(!u||/[?&]offline=1/.test(location.search))return;var t=window.HawaNet.get(u.replace(/\/?$/,'/')+'index.html?cek='+Date.now());if(t&&t.indexOf('ERR:')!==0&&/hawascore/i.test(t))location.replace(u.replace(/\/?$/,'/')+'?app=1'+window.hawaKH())}catch(e){}})();
 </script>
 <title>hawascore</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
 <meta name="claude:search" content="hawascore, aplikasi skor sepak bola langsung bergaya livescore: daftar laga per liga dengan logo tim, skor, menit berjalan, hasil akhir, jadwal dan klasemen. Filter Live, tanggal dan liga, tim favorit, lalu ketuk laga untuk gol, kartu, statistik, susunan pemain dan peluang menang. Tampilan gelap dengan aksen oranye.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='11' fill='%23ff6b00'/><path d='M15.4 8.6v30.8M15.4 25.9c0-5.8 3.8-8.6 8.6-8.6s8.6 2.9 8.6 8.6v13.4' stroke='%23fff' stroke-width='5.3' stroke-linecap='round' fill='none'/><circle cx='35.5' cy='10.6' r='4.3' fill='%23fff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -535,6 +536,90 @@ body.m-gelap .udy2.on{animation:none!important;box-shadow:0 0 0 3px #f5b30133}
 .chl{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 0 10px;overscroll-behavior:contain}.chl.big{max-height:52vh}.chm{display:flex;gap:8px;align-items:flex-start}.chm>div{background:var(--card2,rgba(127,127,127,.1));border-radius:4px 14px 14px 14px;padding:7px 11px;max-width:82%}.chm.me{flex-direction:row-reverse}.chm.me>div{background:rgba(255,107,0,.16);border-radius:14px 4px 14px 14px}.chm b{font-size:12px;color:#ff6b00}.chm p{margin:2px 0;font-size:14px;line-height:1.4;word-break:break-word}.chm small{color:var(--dim);font-size:10.5px}
 .chin{display:flex;gap:8px;align-items:center;margin:6px 0}.chin input{flex:1;background:var(--card2,rgba(127,127,127,.1));border:1px solid var(--line,#333);border-radius:22px;padding:11px 14px;color:var(--ink);font:14px inherit;font-family:inherit;outline:none}.chin input:focus{border-color:#ff6b00}.chin button{width:44px;height:44px;border-radius:50%;border:0;background:#ff6b00;color:#fff;display:grid;place-items:center;flex:none}.chin button .ico{width:20px;height:20px}
 .chon{color:#22c55e;font-weight:700;font-size:11px;margin-left:6px}.bct{font-weight:700;margin:4px 0 6px;line-height:1.35}
+/* ===== Senja Tropis ===== */
+body.m-senja{--sjon:#c43f24;--bg:#fff4ec;--pn:#ffffff;--ln:#f1dfd2;--ink:#2a1410;--dim:#7f5b52;--acc:#e8553a;--live:#d9472d;background:#fff4ec;color:#2a1410}
+body.m-senja header{background:#fff4ec;border-bottom:0}
+body.m-senja .bot{background:transparent}
+body.m-sj h1,body.m-sj h2,body.m-sj h3,body.m-sj h4,body.m-sj .uch,body.m-sj .lgh b,body.m-sj .sjword,body.m-sj .shero b,body.m-sj .uh2s,body.m-sj .usc2 b,body.m-sj .wns h3,body.m-sj .tbl2 b{font-family:'Bricolage Grotesque','InterV',system-ui,sans-serif;letter-spacing:-.01em}
+body.m-sj .lg,body.m-sj .ucd{border-radius:24px;border:1px solid var(--ln);box-shadow:0 8px 20px rgba(90,40,20,.08)}
+body.m-sj .m.u,body.m-sj .m.u2{border-radius:20px}
+body.m-sj .tabs button.on,body.m-sj .pills button.on,body.m-sj .cch button.on{background:#e8553a;color:#fff;border-color:#e8553a}
+body.m-sj .udy2.on{color:#fff;background:#e8553a;border-color:#e8553a}
+body.m-senja .uh2{background:#ffe7d9}
+body.m-senja .uh2b{background:#2a1410}
+body.m-senja .ubs{background:#fff;border-color:#f1dfd2}
+body.m-senja .utl .tmk b{background:#2a1410}
+body.m-senja .aib>div.on em{color:#c2410c}
+body.m-senja .onb2{background:#fff4ec!important;color:#2a1410}
+body.m-sj .unb{border-radius:28px 28px 22px 22px;background:var(--pn);border:1px solid var(--ln);box-shadow:0 -4px 24px rgba(90,40,20,.10);overflow:visible}
+body.m-sj .unb>button{color:var(--dim);background:transparent!important}
+body.m-sj .unb>button.on{color:var(--sjon);background:transparent!important}
+body.m-sj .ulvb .rdr{width:58px;height:58px;border-radius:20px;background:#e8553a;margin-top:-30px;box-shadow:0 10px 22px rgba(232,85,58,.35);border:4px solid var(--bg);box-sizing:border-box}
+body.m-sj .ulvb .rdr .ico{width:24px;height:24px}
+body.m-sj .ulvb.on .rdr{background:#17867e;box-shadow:0 10px 22px rgba(23,134,126,.35)}
+body.m-sj .ulvb .ulv2{color:var(--sjon);font-weight:800}
+body.m-sj .ulogo{display:flex;align-items:center;gap:8px}
+body.m-sj .sjmark{width:34px;height:34px;border-radius:11px;background:#e8553a;color:#fff;display:grid;place-items:center;flex:none}
+body.m-sj .sjmark .sjw{width:22px;height:22px}
+body.m-sj .sjword{font-size:20px;font-weight:800;color:var(--ink);line-height:1}
+body.m-sj .sjword span{color:var(--sjon)}
+body.m-sj .usp{display:none}
+#sjhero{padding:4px 10px 6px}
+.shero{width:100%;display:flex;flex-direction:column;gap:12px;padding:16px 16px 14px;border:0;border-radius:24px;background:#17867e;color:#fff;font-family:inherit;text-align:left;box-shadow:0 12px 28px rgba(23,134,126,.28);cursor:pointer;animation:fu .45s cubic-bezier(.2,.8,.2,1) both}
+.shero .sjt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.shero .sjt span:first-child{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sjdot{width:8px;height:8px;border-radius:50%;background:#ffd166;display:inline-block;animation:lvp 1.4s ease-in-out infinite;flex:none}
+.shero .sjg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.shero .sjtm{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.shero .sjtm img,.shero .sjtm .cr{width:52px!important;height:52px!important;background:#fff;border-radius:50%;padding:6px;box-sizing:border-box;object-fit:contain}
+.shero .sjtm b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shero .sjsc{font-size:42px;line-height:1;font-weight:800;padding:0 6px}
+.shero .sjf{font-size:12px;text-align:center}
+.mpv-senja{background:#fff4ec}.mpv-senja i{background:#fff;box-shadow:0 1px 2px #0002}.mpv-senja i:first-child{background:#17867e}.mpv-senja i:last-child{border-left:6px solid #e8553a}
+body.m-sj .ulogo{width:auto!important;height:auto!important;display:flex!important;align-items:center;gap:8px;margin-right:4px}body.m-sj .ulogo .sjw{width:22px!important;height:22px!important}@media(max-width:370px){body.m-sj .sjword{display:none}}
+body.m-sjd{--sjon:#ff8a6b;--bg:#140c0a;--pn:#211512;--ln:#36231d;--ink:#fbeee6;--dim:#c4a598;--acc:#ff6b4a;--live:#ff6b4a;background:#140c0a;color:#fbeee6}
+body.m-sjd header{background:#140c0a;border-bottom:0}
+body.m-sjd .bot{background:transparent}
+body.m-sjd .uh2{background:#2a1813}
+body.m-sjd .ubs{background:var(--pn);border-color:var(--ln)}
+body.m-sjd .onb2{background:#140c0a!important;color:#fbeee6}
+body.m-sjd .lg,body.m-sjd .ucd{box-shadow:none}
+body.m-sjd .shero{background:#1a8f86;box-shadow:none}
+body.m-sjd .ulvb .rdr{box-shadow:0 10px 22px rgba(0,0,0,.45)}
+body.m-sj.nav-pill .unb{width:max-content;max-width:none;border-radius:999px;padding:6px;gap:4px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+body.m-sj.nav-pill .unb>button{flex:none;width:52px;min-height:52px!important;border-radius:999px;font-size:0!important;gap:0}
+body.m-sj.nav-pill .unb>button>span:not(.ubi):not(.rdr),body.m-sj.nav-pill .ulvb .ulv2{display:none}
+body.m-sj.nav-pill .unb>button.on{background:var(--acc)!important;color:#fff}
+body.m-sj.nav-pill .ulvb .rdr{width:34px;height:26px;margin:0;border:0;border-radius:9px;box-shadow:none}
+body.m-sj.nav-bar #bot[data-u]{padding:0}
+body.m-sj.nav-bar .unb{max-width:none;border-radius:0;border-left:0;border-right:0;border-bottom:0;box-shadow:none;padding:4px 4px calc(6px + env(safe-area-inset-bottom))}
+body.m-sj.nav-bar .ulvb .rdr{width:34px;height:24px;margin:0;border:0;border-radius:8px;box-shadow:none}
+.navpk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.navpk button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:16px;border:1.5px solid var(--ln);background:var(--pn);color:var(--ink);font-family:inherit}.navpk button.on{border-color:var(--acc)}.navpk b{font-size:13px}.navpk small{font-size:11px;color:var(--dim);text-align:center;line-height:1.3}
+.npv{width:100%;max-width:90px;height:54px;border-radius:10px;background:var(--bg);position:relative;overflow:hidden}.npv i{position:absolute;display:block}
+.npv-dock i{left:8%;right:8%;bottom:6px;height:14px;border-radius:7px;background:var(--pn);box-shadow:0 0 0 1px var(--ln)}.npv-dock i+i{left:42%;right:42%;bottom:12px;height:16px;border-radius:5px;background:var(--acc);box-shadow:none}
+.npv-pill i{left:24%;right:24%;bottom:7px;height:14px;border-radius:99px;background:var(--pn);box-shadow:0 0 0 1px var(--ln)}.npv-pill i+i{left:27%;right:auto;width:12px;bottom:9px;height:10px;background:var(--acc);box-shadow:none}
+.npv-bar i{left:0;right:0;bottom:0;height:14px;background:var(--pn);box-shadow:0 -1px 0 var(--ln)}.npv-bar i+i{left:44%;right:44%;bottom:4px;height:6px;border-radius:3px;background:var(--acc);box-shadow:none}
+.mpv-senjag{background:#140c0a}.mpv-senjag i{background:#211512}.mpv-senjag i:first-child{background:#1a8f86}.mpv-senjag i:last-child{border-left:6px solid #ff6b4a}
+/* ===== Model Gelap Emas ===== */
+body.m-sjd{--bg:#0a0a0c;--pn:#161619;--ln:#26262b;--ink:#f3f3f5;--dim:#8d8d96;--acc:#ff6b4a;--live:#22c55e}
+body.m-sjd .bot button.on{color:#ff6b4a}
+body.m-sjd .bot button.on b .bi{filter:drop-shadow(0 0 6px #ff6b4a99)}
+body.m-sjd .tabs button.on{background:transparent;color:#ff6b4a;border-color:#ff6b4a}
+body.m-sjd .udy.on{color:#ff6b4a;background:#1a1a1d}
+body.m-sjd .udy2.on{color:#fff;background:#1a1a1d;border-color:#ff6b4a}
+body.m-sjd .ulg3{background-image:radial-gradient(circle,#161619 60%,transparent 61%),conic-gradient(#ff6b4a,#6b4a00,#ff6b4a)}
+body.m-sjd .usc2 b.w{color:#ff6b4a}
+body.m-sjd .cch button.on{background:#ff6b4a;color:#111;border-color:#ff6b4a}
+body.m-sjd .tgl.on{background:#ff6b4a}
+body.m-sjd .tgp{background:#ff6b4a22;color:#ff6b4a}
+body.m-sjd .pills button.on{background:#ff6b4a;color:#111;border-color:#ff6b4a}
+body.m-sjd .lgpg .lgo.big{background:radial-gradient(circle,#161619 60%,transparent 61%),conic-gradient(#ff6b4a,#6b4a00,#ff6b4a)}
+body.m-sjd .tb td:last-child{color:#ff6b4a}
+:is(body.m-sjd{background:linear-gradient(135deg,#2f4ff0,#ff6b4a)!important;color:#fff!important}
+:is(body.m-sjd{background:linear-gradient(90deg,#2f4ff0,#ff6b4a)!important}
+body.m-sjd .fbtn.acc{background:#ff6b4a;color:#111;border-color:#ff6b4a}
+body.m-sjd .udy2.on{animation:none!important;box-shadow:0 0 0 3px #ff6b4a33}
+body.m-sjd .fbtn.acc,body.m-senja .fbtn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -1835,7 +1920,7 @@ document.addEventListener('click',e=>{const t=e.target;const l=LG.find(x=>x.id==
  const al=t.closest('[data-simall]');if(al){const v=al.dataset.simall;D.F.forEach(f=>{if(f.h===st.team||f.a===st.team){if(v)st.fixed[f.id]=v;else delete st.fixed[f.id]}});simDraw(l,D);return}},true);
 
 /* ================= 4.8: model tampilan (Terang / Gelap Emas) dan fitur detail laga ================= */
-let MODEL=(()=>{try{let v=localStorage.getItem('hawa_model');if(!localStorage.getItem('hawa_mdef')){localStorage.setItem('hawa_mdef','1');if(!v||v==='hawa'){v='gelap';localStorage.setItem('hawa_model','gelap')}}if(v==='auto'){window.__MAUTO=1;let dk=true;try{dk=window.HawaBg&&window.HawaBg.isNight?!!window.HawaBg.isNight():matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}v=dk?'gelap':'terang'}return v||'gelap'}catch(e){return'gelap'}})();let SKF='';
+let MODEL=(()=>{try{let v=localStorage.getItem('hawa_model');if(!localStorage.getItem('hawa_mdef')){localStorage.setItem('hawa_mdef','1');if(!v||v==='hawa'){v='gelap';localStorage.setItem('hawa_model','gelap')}}if(!localStorage.getItem('hawa_mdef3')){localStorage.setItem('hawa_mdef3','1');v=(v==='gelap'||v==='auto')?'senjag':'senja';localStorage.setItem('hawa_model',v)}if(v!=='senja'&&v!=='senjag'){v='senja';localStorage.setItem('hawa_model',v)}if(v==='auto'){window.__MAUTO=1;let dk=true;try{dk=window.HawaBg&&window.HawaBg.isNight?!!window.HawaBg.isNight():matchMedia('(prefers-color-scheme: dark)').matches}catch(e){}v=dk?'gelap':'terang'}return v||'gelap'}catch(e){return'gelap'}})();let SKF='';
 const UIC={bell:'<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',ball:'<circle cx="12" cy="12" r="9"/><path d="M12 7.2l4.2 3-1.6 4.9H9.4L7.8 10.2z" fill="currentColor"/>'};
 const svgi=(p,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 function applyModel(){const b=document.body;b.classList.remove('m-terang','m-gelap');if(MODEL!=='hawa')b.classList.add('m-'+MODEL);try{if(MODEL==='terang')document.documentElement.setAttribute('data-theme','light');else if(MODEL==='gelap')document.documentElement.setAttribute('data-theme','dark');else applyTheme()}catch(e){}uNav()}
@@ -1965,7 +2050,7 @@ function h2Streak(m,l,list){if(!list.length)return'';const L=list.filter(x=>(!H2
  <div class="uhf"><span>Head to head</span><select class="uhsel" data-h2sel="1"><option value="" ${!H2F.home&&!H2F.comp?'selected':''}>Semua</option><option value="home" ${H2F.home?'selected':''}>Tuan rumah ${esc(m.h.nm)}</option><option value="comp" ${H2F.comp?'selected':''}>Kompetisi ini</option></select></div>
  <div class="uhb"><span>${crest(m.h)}</span><div><small>Total pertandingan (${n})</small><div class="uhbb"><i style="flex:${hw||.001}"></i><i style="flex:${dr||.001}"></i><i style="flex:${aw||.001}"></i></div><div class="uhbl"><span>${hw} menang ${n?Math.round(hw/n*100):0}%</span><span>${dr} seri ${n?Math.round(dr/n*100):0}%</span><span>${aw} menang ${n?Math.round(aw/n*100):0}%</span></div></div><span>${crest(m.a)}</span></div></section>`}
 /* ---- pemilih model ---- */
-function modelPicker(){const op=[['hawa','hawascore','Gaya asli hawascore'],['terang','Terang','Kartu putih bersih, menit hijau'],['gelap','Gelap Emas','Hitam elegan dengan aksen emas']];
+function modelPicker(){const op=[['senja','Terang','Krem hangat, koral dan toska'],['senjag','Hitam','Gelap pekat, koral dan toska']];
  return `<section class="lg ump"><div class="uch">Model tampilan</div><div class="umpg">${op.map(([k,n,d])=>`<button data-model="${k}" class="${MODEL===k?'on':''}"><span class="mpv mpv-${k}"><i></i><i></i><i></i></span><b>${n}</b><small>${d}</small></button>`).join('')}</div></section>`}
 document.addEventListener('click',e=>{const t=e.target;
  const md=t.closest('[data-model]');if(md){setModel(md.dataset.model);return}
@@ -2080,7 +2165,7 @@ function renderProf(sub){const s=tbStats();const tg=(k,on,ic,n)=>`<div class="pr
  if(sub==='about'){$('main').innerHTML=`<div class="phd"><button class="uib" data-ut="prof">${svgi(UI2.back)}</button><b>Tentang hawascore</b></div><section class="lg pcard" style="padding:16px;line-height:1.6">hawascore adalah aplikasi skor sepak bola live. Data skor, jadwal, dan statistik dari ESPN; cadangan dari football-data.org; cuaca dari Open-Meteo. Foto pemain dari API-Football, TheSportsDB, dan Wikimedia Commons (lisensi dan nama fotografer tercantum di profil pemain), hak cipta tetap milik pemiliknya. hawascore tidak menampilkan odds atau taruhan dalam bentuk apa pun. Analisis AI adalah model statistik hawascore, hanya untuk referensi.</section>`;return}
  $('main').innerHTML=`<div class="phd"><button class="uib" data-ut="skor">${svgi(UI2.back)}</button><b>Profil Pengguna</b></div>
  <section class="lg pcard pptop"><div class="pme"><span class="plv"><b>${s.lv}</b><small>LEVEL</small></span><span><b>${esc(TBNM||'Penggemar hawascore')}</b><small>${esc(s.L.t)} · ${s.pts} poin tebakan</small></span></div></section>
- <section class="lg pcard">${ln('pred',UI3.game,'Prediksi saya')}${ln('rank',UI2.bars,'Peringkat')}${ln('trf',UI3.swap,'Transfer pemain')}${[['my','Tim saya',UI2.user],['liga','Liga dan klasemen',TBI.tbl],['tops','Top skor dan assist',UI2.star]].map(([k,n,ic])=>`<button class="prw" data-umi="${k}"><span class="pic">${svgi(ic)}</span><b>${n}</b>${svgi(UI2.chev,'ico ch')}</button>`).join('')}${tg('yc',PS.yc,UI3.card,'Tampilkan kartu kuning')}${tg('ht',PS.ht,UI3.ht,'Tampilkan babak pertama')}${tg('cor',PS.cor,UI3.corner,'Tampilkan skor tendangan sudut')}${tg('pin',PS.pin,UI3.pin,'Liga yang disematkan di header')}${ln('log',UI3.list,'Log Aktivitas')}${ln('notif',UIC.bell,'Pengaturan notifikasi')}${ln('theme',UI3.theme,'Tema aplikasi',`<small class="mute">${window.__MAUTO?'Ikut HP':MODEL==='gelap'?'Gelap Emas':MODEL==='terang'?'Terang':'hawascore'}</small>`)}${ln('lang',UI3.lang,'Bahasa',`<small class="mute">${LANG==='en'?'English':'Indonesia'}</small>`)}</section>
+ <section class="lg pcard">${ln('pred',UI3.game,'Prediksi saya')}${ln('rank',UI2.bars,'Peringkat')}${ln('trf',UI3.swap,'Transfer pemain')}${[['my','Tim saya',UI2.user],['liga','Liga dan klasemen',TBI.tbl],['tops','Top skor dan assist',UI2.star]].map(([k,n,ic])=>`<button class="prw" data-umi="${k}"><span class="pic">${svgi(ic)}</span><b>${n}</b>${svgi(UI2.chev,'ico ch')}</button>`).join('')}${tg('yc',PS.yc,UI3.card,'Tampilkan kartu kuning')}${tg('ht',PS.ht,UI3.ht,'Tampilkan babak pertama')}${tg('cor',PS.cor,UI3.corner,'Tampilkan skor tendangan sudut')}${tg('pin',PS.pin,UI3.pin,'Liga yang disematkan di header')}${ln('log',UI3.list,'Log Aktivitas')}${ln('notif',UIC.bell,'Pengaturan notifikasi')}${ln('theme',UI3.theme,'Tema aplikasi',`<small class="mute">${window.__MAUTO?'Ikut HP':MODEL==='senja'?'Senja Tropis Terang':MODEL==='senjag'?'Senja Tropis Hitam':MODEL==='gelap'?'Gelap Emas':MODEL==='terang'?'Terang':'hawascore'}</small>`)}${ln('lang',UI3.lang,'Bahasa',`<small class="mute">${LANG==='en'?'English':'Indonesia'}</small>`)}</section>
  <section class="lg pcard"><div class="prw"><span class="pic">${svgi(UI2.user)}</span><b>Foto pemain</b><small class="mute" style="text-align:right">${AF_KEY&&window.HawaNet?(AFERR?'API-Football: '+esc(AFERR):'API-Football aktif · sisa '+Math.max(0,afLeft())+' hari ini'):'Wikimedia dan TheSportsDB'}</small></div></section><section class="lg pcard">${ln('priv',UI3.info,'Kebijakan privasi')}${ln('fb',UI3.chat,'Umpan Balik')}${ln('about',UI3.info,'Tentang hawascore')}</section>`}
 /* ---- pilih favorit (onboarding model) ---- */
 let OBF='semua';
@@ -2377,7 +2462,7 @@ setInterval(()=>wdgSync(false),6e4);setTimeout(()=>wdgSync(true),5000);
 const sysDark=()=>{try{if(window.HawaBg&&window.HawaBg.isNight)return!!window.HawaBg.isNight()}catch(e){}try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return true}};
 function autoTheme(){if(!window.__MAUTO)return;const v=sysDark()?'gelap':'terang';if(v!==MODEL){MODEL=v;applyModel();render();if(openId&&$('sh').classList.contains('on'))openMatch(openId,true)}}
 {const _sm=setModel;setModel=function(v){if(v==='auto'){window.__MAUTO=1;try{localStorage.setItem('hawa_model','auto')}catch(e){}MODEL=sysDark()?'gelap':'terang';applyModel();render();if(openId&&$('sh').classList.contains('on'))openMatch(openId,true);return}window.__MAUTO=0;_sm(v)}}
-{const _mp=modelPicker;modelPicker=function(){let h=_mp();if(window.__MAUTO)h=h.replace(/(data-model="(?:hawa|terang|gelap)" class=")on"/g,'$1"');return h.replace('</div></section>',`<button data-model="auto" class="${window.__MAUTO?'on':''}"><span class="mpv mpv-auto"><i></i><i></i><i></i></span><b>Ikut HP</b><small>Gelap atau terang sesuai pengaturan HP</small></button></div></section>`)}}
+{const _mp=modelPicker;modelPicker=function(){return _mp()}}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',autoTheme)}catch(e){}document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoTheme()});setInterval(autoTheme,3e4);
 /* ---- riwayat pencarian ---- */
 let SRH=(()=>{try{return JSON.parse(localStorage.getItem('hawa_srh')||'[]')}catch(e){return[]}})();
@@ -2948,8 +3033,10 @@ async function brOg(A){const todo=A.slice(0,30).filter(a=>!a.img&&!/news\.google
 /* tab baru = animasi masuk lagi */
 {const _r=render;render=function(){const k=tab+'|'+view+'|'+lgF+'|'+tView+'|'+(typeof SKF!=='undefined'?SKF:'')+'|'+BRL;const m=document.getElementById('main');if(m&&m.__rk!==k){m.__rk=k;m.classList.remove('noanim');m.__seen=0}return _r.apply(this,arguments)}}
 /* ================= 6.7: info update terbaru (sekali saja per versi) ================= */
-const WN_VER='6.8';
+const WN_VER='7.1';
 const WN=[
+ ['<path d="M2 9c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/><path d="M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/>','Tampilan baru: Senja Tropis','hawascore tampil baru dengan warna koral dan toska, logo baru, dan laga unggulan di paling atas. Pilih Terang atau Hitam, serta gaya menu bawah, di halaman Mengikuti.','#e8553a'],
+ ['<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>','Ngobrol bareng fans lain','Obrolan di setiap laga, komentar di berita, persentase pilihan pengguna, dan peringkat tebak skor global.','#17867e'],
  ['<path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="3"/><path d="M20.2 19.2L22 21"/>','Jadwal lebih lengkap','hawascore kini mengambil jadwal dari dua sumber sekaligus (ESPN dan API-Football), jadi laga tidak hilang lagi di tanggal mana pun.','#10b981'],
  ['<path d="M5 20l2-6M19 20l-2-6M8 14h8M12 4l2 4 4 .5-3 3 .8 4.5L12 14l-3.8 2 .8-4.5-3-3 4-.5z"/>','Tim terbaik pekan ini','Setiap pekan, 11 pemain dengan rating tertinggi di tiap liga tampil dalam formasi 4-3-3. Buka liga lalu tab "Tim terbaik".','#f59e0b'],
  ['<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/>','Karier & trofi pemain','Riwayat klub dari tahun ke tahun dan semua trofi juara langsung di profil pemain. Ada juga tombol nilai pasar di Transfermarkt.','#eab308'],
@@ -3075,6 +3162,26 @@ async function bcSend(){const i=document.getElementById('bctx');if(!i)return;con
  try{await fbToken();const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);await fsCommit([{update:{name:fsName('comments/'+fbKey(BCU)+'/c/'+id),fields:fsF({uid:fbUid(),n:fbName(),t,u:String(BCU).slice(0,500)})},updateTransforms:[{fieldPath:'ts',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]);bcLoad()}catch(e){toast2('Komentar gagal terkirim. Cek koneksi.');BCL=BCL.filter(x=>x!==tmp);bcDraw()}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bcom]');if(b&&fbOn()){e.stopPropagation();e.preventDefault();const row=b.closest('[data-url]');const ti=row&&row.querySelector('b')?row.querySelector('b').textContent:'';openBCom(b.dataset.bcom,ti);return}if(e.target.closest('#bcsend')){e.stopPropagation();bcSend();return}const u2=e.target.closest('[data-url2]');if(u2){e.stopPropagation();openUrl(u2.dataset.url2)}},true);
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='bctx'&&e.key==='Enter'){e.preventDefault();bcSend()}});
+/* ================= 7.1: tampilan "Senja Tropis" (desain nomor 12) ================= */
+let NAVS=(()=>{try{const v=localStorage.getItem('hawa_navs');return['dock','pill','bar'].includes(v)?v:'dock'}catch(e){return'dock'}})();
+{const _am=applyModel;applyModel=function(){const b=document.body;b.classList.remove('m-senja','m-sj','m-sjd','nav-dock','nav-pill','nav-bar');b.classList.add('nav-'+NAVS);if(MODEL==='senja'||MODEL==='senjag'){const dk=MODEL==='senjag';b.classList.remove('m-gelap','m-terang');b.classList.add(dk?'m-gelap':'m-terang','m-sj',dk?'m-sjd':'m-senja');try{document.documentElement.setAttribute('data-theme',dk?'dark':'light')}catch(e){}uNav();try{senjaLogo()}catch(e){}return}return _am.apply(this,arguments)}}
+const SJ_WAVE='<svg class="sjw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 9c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/><path d="M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-1"/></svg>';
+function senjaLogo(){if(MODEL!=='senja'&&MODEL!=='senjag')return;const u=document.querySelector('#utop .ulogo');if(u&&!u.querySelector('.sjmark'))u.innerHTML=`<span class="sjmark">${SJ_WAVE}</span><b class="sjword">hawa<span>score</span></b>`}
+{const _ut=uTop2;uTop2=function(){const r=_ut.apply(this,arguments);try{senjaLogo()}catch(e){}return r}}
+function sjPick(){const pool=M.filter(m=>m&&m.h&&m.a);const fav=m=>favs.includes(m.h.nm)||favs.includes(m.a.nm)||(typeof MYT!=='undefined'&&MYT&&(sameT(m.h,MYT)||sameT(m.a,MYT)));const ord=m=>{const i=LG.findIndex(l=>l.id===m.lg);return i<0?99:i};
+ const live=pool.filter(isLive).sort((a,b)=>(fav(b)-fav(a))||(ord(a)-ord(b)));if(live.length)return live[0];
+ const up=pool.filter(m=>state(m)==='S'&&m.t>Date.now()&&m.t-Date.now()<20*36e5).sort((a,b)=>(fav(b)-fav(a))||(ord(a)-ord(b))||(a.t-b.t));return up[0]||null}
+function sjHeroHTML(m){const l=LG.find(x=>x.id===m.lg)||{nm:''};const lv=isLive(m);const s=state(m);const td=new Date().toDateString();const n=M.filter(x=>new Date(x.t).toDateString()===td).length;
+ return `<button class="shero ${lv?'lv':''}" data-sjm="${esc(m.id)}"><span class="sjt"><span>${lv?'<i class="sjdot"></i>LIVE · ':''}${esc(l.nm)}</span><span>${lv?esc(stTxt(m)[0]):esc(hm(m.t))}</span></span><span class="sjg"><span class="sjtm">${crest(m.h,'big')}<b>${esc(m.h.nm)}</b></span><b class="sjsc">${s==='S'||s==='P'?'vs':esc(m.sh)+'–'+esc(m.sa)}</b><span class="sjtm">${crest(m.a,'big')}<b>${esc(m.a.nm)}</b></span></span><span class="sjf">${lv?'Ketuk untuk statistik, susunan pemain dan obrolan':'Laga unggulan berikutnya hari ini'}${n?` · ${n} laga hari ini`:''}</span></button>`}
+function sjHero(){if((MODEL!=='senja'&&MODEL!=='senjag')||tab!=='skor'||SKF==='done'||!(view==='live'||view===ymd(Date.now()))){const o=document.getElementById('sjhero');if(o)o.remove();return}const main=$('main');if(!main)return;const m=sjPick();let el=document.getElementById('sjhero');if(!m){if(el)el.remove();return}const h=sjHeroHTML(m);
+ if(el&&el.parentNode===main){if(el.__h!==h){el.innerHTML=h;el.__h=h}return}if(el)el.remove();el=document.createElement('div');el.id='sjhero';el.innerHTML=h;el.__h=h;main.insertBefore(el,main.firstChild)}
+{const _rn=render;render=function(){const r=_rn.apply(this,arguments);try{sjHero()}catch(e){}return r}}
+setInterval(()=>{try{sjHero()}catch(e){}},5000);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sjm]');if(b){e.stopPropagation();openMatch(b.dataset.sjm)}},true);
+try{applyModel();sjHero()}catch(e){}
+
+{const _mp2=modelPicker;modelPicker=function(){const h=_mp2();const nv=[['dock','Tombol tengah','LIVE menonjol di tengah'],['pill','Kapsul','Melayang, ikon saja'],['bar','Bar penuh','Rata di bawah layar']];return h+`<section class="lg ump"><div class="uch">Menu bawah</div><div class="navpk">${nv.map(([k,n,d])=>`<button data-navs="${k}" class="${NAVS===k?'on':''}"><span class="npv npv-${k}"><i></i><i></i></span><b>${n}</b><small>${d}</small></button>`).join('')}</div></section>`}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-navs]');if(!b)return;e.stopPropagation();NAVS=b.dataset.navs;try{localStorage.setItem('hawa_navs',NAVS)}catch(x){}applyModel();render()},true);
 /* ---- tablet: dua kolom ---- */
 (()=>{const mq=window.matchMedia?matchMedia('(min-width: 900px)'):null;const upd=()=>{const on=!!(mq&&mq.matches&&$('sh').classList.contains('on'));document.body.classList.toggle('split',on)};try{new MutationObserver(upd).observe($('sh'),{attributes:true,attributeFilter:['class']});mq&&mq.addEventListener&&mq.addEventListener('change',upd)}catch(e){}upd()})();
 
